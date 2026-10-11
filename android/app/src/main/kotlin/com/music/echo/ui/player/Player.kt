@@ -1,5 +1,6 @@
 package echo.music.iad1tya.ui.player
 
+import echo.music.iad1tya.ui.theme.pixelShadow
 import echo.music.iad1tya.ui.component.PixelCoverBackground
 import echo.music.iad1tya.ui.component.PixelBlockTrack
 import echo.music.iad1tya.ui.theme.PixelCornerShape
@@ -1595,7 +1596,8 @@ fun BottomSheetPlayer(
           ) { title ->
             Text(
               text = title,
-              style = MaterialTheme.typography.titleLarge,
+              // 128bit: song title in the chunky Press Start pixel face.
+              style = MaterialTheme.typography.headlineSmall,
               fontWeight = FontWeight.Bold,
               maxLines = 1,
               overflow = TextOverflow.Ellipsis,
@@ -2026,7 +2028,16 @@ fun BottomSheetPlayer(
         }
       }
 
-      Spacer(Modifier.height(if (useNewPlayerDesign) 24.dp else 20.dp))
+      Spacer(Modifier.height(if (useNewPlayerDesign) 16.dp else 12.dp))
+
+      // 128bit: level / streak / XP HUD with a pixel equalizer.
+      echo.music.iad1tya.game.PlayerHud(
+        isPlaying = effectiveIsPlaying,
+        color = TextBackgroundColor,
+        modifier = Modifier.padding(horizontal = PlayerHorizontalPadding)
+      )
+
+      Spacer(Modifier.height(12.dp))
 
       when (sliderStyle) {
         SliderStyle.DEFAULT -> {
@@ -2527,7 +2538,7 @@ fun BottomSheetPlayer(
               FilledIconButton(
                 onClick = playerConnection::seekToPrevious,
                 enabled = canSkipPrevious && !isListenTogetherGuest,
-                shape = PixelCircleShape,
+                shape = PixelCornerShape(10.dp),
                 interactionSource = backInteractionSource,
                 colors =
                   IconButtonDefaults.filledIconButtonColors(
@@ -2535,7 +2546,9 @@ fun BottomSheetPlayer(
                     contentColor = sideButtonContentColor,
                   ),
                 modifier =
-                  Modifier.size(68.dp).graphicsLayer {
+                  Modifier.size(68.dp)
+                    .pixelShadow(Color.Black.copy(alpha = 0.45f), 4.dp, PixelCornerShape(10.dp))
+                    .graphicsLayer {
                     scaleX = backButtonScale
                     scaleY = backButtonScale
                   }
@@ -2589,7 +2602,7 @@ fun BottomSheetPlayer(
                   }
                 },
                 shape =
-                  if (wavyPlayPause && cookieIndent > 0f) WavyShape(9, cookieIndent, rotation) else PixelCircleShape,
+                  PixelCornerShape(14.dp), // 128bit: square pixel button
                 interactionSource = playPauseInteractionSource,
                 colors =
                   IconButtonDefaults.filledIconButtonColors(
@@ -2597,7 +2610,9 @@ fun BottomSheetPlayer(
                     contentColor = iconButtonColor,
                   ),
                 modifier =
-                  Modifier.size(84.dp).graphicsLayer {
+                  Modifier.size(84.dp)
+                    .pixelShadow(Color.Black.copy(alpha = 0.45f), 5.dp, PixelCornerShape(14.dp))
+                    .graphicsLayer {
                     scaleX = playPauseScale
                     scaleY = playPauseScale
                   }
@@ -2633,7 +2648,7 @@ fun BottomSheetPlayer(
               FilledIconButton(
                 onClick = playerConnection::seekToNext,
                 enabled = canSkipNext && !isListenTogetherGuest,
-                shape = PixelCircleShape,
+                shape = PixelCornerShape(10.dp),
                 interactionSource = nextInteractionSource,
                 colors =
                   IconButtonDefaults.filledIconButtonColors(
@@ -2641,7 +2656,9 @@ fun BottomSheetPlayer(
                     contentColor = sideButtonContentColor,
                   ),
                 modifier =
-                  Modifier.size(68.dp).graphicsLayer {
+                  Modifier.size(68.dp)
+                    .pixelShadow(Color.Black.copy(alpha = 0.45f), 4.dp, PixelCornerShape(10.dp))
+                    .graphicsLayer {
                     scaleX = nextButtonScale
                     scaleY = nextButtonScale
                   }

@@ -1,5 +1,6 @@
 package echo.music.iad1tya.ui.player
 
+import androidx.compose.foundation.border
 import echo.music.iad1tya.ui.theme.PixelCornerShape
 
 import androidx.compose.animation.AnimatedVisibility
@@ -655,6 +656,16 @@ private fun ThumbnailItem(
             } else {
               PixelCornerShape(dimensions.cornerRadius)
             }
+          )
+          .then(
+            // 128bit: pixel frame around the (sharp) cover art.
+            if (rotatingThumbnail) Modifier
+            else
+              Modifier.border(
+                3.dp,
+                MaterialTheme.colorScheme.primary,
+                PixelCornerShape(dimensions.cornerRadius)
+              )
           )
           .graphicsLayer { rotationZ = -rotation }
     ) {

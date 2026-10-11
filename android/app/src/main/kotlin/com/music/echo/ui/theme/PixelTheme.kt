@@ -1,5 +1,8 @@
 package echo.music.iad1tya.ui.theme
 
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.ColorScheme
@@ -394,4 +397,17 @@ val PixelShapes =
     medium = PixelCornerShape(12.dp),
     large = PixelCornerShape(16.dp),
     extraLarge = PixelCornerShape(24.dp),
+  )
+
+/** Hard, unblurred drop shadow offset down-right, the classic pixel-art "raised button" look. */
+fun androidx.compose.ui.Modifier.pixelShadow(
+  color: Color,
+  offset: Dp = 4.dp,
+  shape: androidx.compose.ui.graphics.Shape = PixelCornerShape(8.dp),
+): androidx.compose.ui.Modifier =
+  this.then(
+    androidx.compose.ui.Modifier.drawBehind {
+      val o = offset.toPx()
+      translate(o, o) { drawOutline(shape.createOutline(size, layoutDirection, this), color) }
+    }
   )
