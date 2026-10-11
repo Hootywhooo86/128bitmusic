@@ -1287,45 +1287,6 @@ class MainActivity : ComponentActivity() {
                               fontSize = 24.sp
                             ),
                         )
-                        if (navBackStackEntry?.destination?.route == Screens.Home.route) {
-                          gameState?.let { game ->
-                            Row(
-                              verticalAlignment = Alignment.CenterVertically,
-                              horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
-                              modifier =
-                                Modifier.clip(PixelCornerShape(4.dp))
-                                  .clickable { navController.navigate("save_file") }
-                                  .padding(vertical = 2.dp, horizontal = 2.dp)
-                            ) {
-                              Text(
-                                text = "LV ${game.level}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary
-                              )
-                              Box(Modifier.width(96.dp)) {
-                                echo.music.iad1tya.game.PixelBlocks(
-                                  fraction = game.levelProgress,
-                                  color = MaterialTheme.colorScheme.primary,
-                                  height = 10.dp,
-                                  cells = 12
-                                )
-                              }
-                              if (game.currentStreak > 0) {
-                                Icon(
-                                  imageVector = androidx.compose.material.icons.Icons.Rounded.LocalFireDepartment,
-                                  contentDescription = null,
-                                  tint = MaterialTheme.colorScheme.secondary,
-                                  modifier = Modifier.size(14.dp)
-                                )
-                                Text(
-                                  text = "${game.currentStreak}",
-                                  style = MaterialTheme.typography.labelMedium,
-                                  color = MaterialTheme.colorScheme.secondary
-                                )
-                              }
-                            }
-                          }
-                        }
                       }
                     },
                     actions = {

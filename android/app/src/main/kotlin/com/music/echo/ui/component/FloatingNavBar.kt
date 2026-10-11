@@ -3,6 +3,8 @@
 
 package echo.music.iad1tya.ui.component
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.border
 import echo.music.iad1tya.ui.theme.PixelCornerShape
 
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -94,7 +96,12 @@ fun AppFloatingNavBar(
         shape = PixelCornerShape(percent = 50),
       )
     } else {
-      Modifier
+      // 128bit: pixel "console bezel" border in the palette's accent color.
+      Modifier.border(
+        2.dp,
+        MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+        PixelCornerShape(percent = 50)
+      )
     }
 
   val selectedTabKey =

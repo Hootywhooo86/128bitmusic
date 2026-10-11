@@ -918,6 +918,9 @@ fun HomeScreen(
         modifier = Modifier.hapticScrollEdge(lazylistState),
         contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues()
       ) {
+        item(key = "player_card") {
+          echo.music.iad1tya.game.PlayerCard(onClick = { navController.navigate("save_file") })
+        }
         item {
           ChipsRow(
             chips =

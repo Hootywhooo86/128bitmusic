@@ -1,5 +1,8 @@
 package echo.music.iad1tya.ui.component
 
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
 import echo.music.iad1tya.ui.theme.PixelCornerShape
 
 import androidx.compose.foundation.BorderStroke
@@ -41,6 +44,7 @@ fun NavigationTitle(
   onClick: (() -> Unit)? = null,
   onPlayAllClick: (() -> Unit)? = null,
 ) {
+  val underlineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
   Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -53,7 +57,30 @@ fun NavigationTitle(
   ) {
     thumbnail?.invoke()
 
-    Column(verticalArrangement = Arrangement.Center, modifier = Modifier.weight(1f)) {
+    // 128bit: square pixel marker in the accent color before every section title.
+    androidx.compose.foundation.layout.Box(
+      Modifier.size(8.dp).background(MaterialTheme.colorScheme.primary)
+    )
+
+    Column(
+      verticalArrangement = Arrangement.Center,
+      modifier =
+        Modifier.weight(1f).drawBehind {
+          // Dotted pixel underline under the title.
+          val dot = 2.dp.toPx()
+          val gap = 4.dp.toPx()
+          val y = size.height + 4.dp.toPx()
+          var x = 0f
+          while (x < size.width) {
+            drawRect(
+              color = underlineColor,
+              topLeft = androidx.compose.ui.geometry.Offset(x, y),
+              size = androidx.compose.ui.geometry.Size(dot, dot)
+            )
+            x += dot + gap
+          }
+        }
+    ) {
       label?.let { label ->
         Text(
           text = label,
