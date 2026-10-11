@@ -45,6 +45,7 @@ sealed class Screens(
     )
 
   companion object {
-    val MainScreens = listOf(Home, Search, ListenTogether, Library)
+    // 128bit: Listen Together removed (it runs on Echo's servers).
+    val MainScreens = listOf(Home, Search, Library)
   }
 }

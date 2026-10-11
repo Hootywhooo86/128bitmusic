@@ -388,7 +388,7 @@ class MainActivity : ComponentActivity() {
     window.decorView.layoutDirection = View.LAYOUT_DIRECTION_LTR
     WindowCompat.setDecorFitsSystemWindows(window, false)
 
-    listenTogetherManager.initialize()
+    // 128bit: Listen Together removed; don't start its client.
 
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
       val locale =
@@ -1304,7 +1304,7 @@ class MainActivity : ComponentActivity() {
                           contentDescription = stringResource(R.string.stats)
                         )
                       }
-                      if (listenTogetherInTopBar) {
+                      if (false && listenTogetherInTopBar) { // 128bit: Listen Together removed
                         IconButton(
                           onClick = { navController.navigate("listen_together_from_topbar") }
                         ) {
@@ -1850,11 +1850,8 @@ class MainActivity : ComponentActivity() {
     val isListenLink =
       uri.pathSegments.firstOrNull() == "listen" ||
         uri.host?.equals("listen", ignoreCase = true) == true
-    if (!listenCode.isNullOrBlank() && isListenLink) {
-      val username = dataStore.get(ListenTogetherUsernameKey, "").ifBlank { "Guest" }
-      listenTogetherManager.joinRoom(listenCode, username)
-      return
-    }
+    // 128bit: Listen Together removed, so invite links are ignored instead of joining a room.
+    if (!listenCode.isNullOrBlank() && isListenLink) return
 
     when (val path = uri.pathSegments.firstOrNull()) {
       "playlist" ->

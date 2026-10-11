@@ -213,20 +213,6 @@ fun SettingsScreen(
         )
       }
       if (
-        listenTogetherText.lowercase().contains(searchLower) ||
-          listenTogetherDesc.lowercase().contains(searchLower)
-      ) {
-        add(
-          Material3SettingsItem(
-            isHighlighted = (highlightKey == listenTogetherText),
-            icon = painterResource(R.drawable.group),
-            title = { Text(listenTogetherText) },
-            description = { Text(listenTogetherDesc) },
-            onClick = { navController.navigate(Screens.ListenTogether.route) }
-          )
-        )
-      }
-      if (
         contentText.lowercase().contains(searchLower) ||
           contentDesc.lowercase().contains(searchLower)
       ) {
@@ -413,9 +399,9 @@ fun SettingsScreen(
       // Let's just create groups manually using itemsList which preserves order
       val accountGroup = itemsList.take(2) // Account, AI
       val listeningSummaryGroup = itemsList.drop(2).take(1) // Listening Summary
-      val playerGroup = itemsList.drop(3).take(3) // Appearance, Player, Listen Together
-      val dataGroup = itemsList.drop(6).take(4) // Content, Privacy, Storage, Backup
-      val systemGroup = itemsList.drop(10) // Update, Links, About
+      val playerGroup = itemsList.drop(3).take(2) // Appearance, Player
+      val dataGroup = itemsList.drop(5).take(4) // Content, Privacy, Storage, Backup
+      val systemGroup = itemsList.drop(9) // Update, Links, About
 
       // 128bit: game + support settings, at the top.
       val (questsEnabled, onQuestsEnabledChange) =

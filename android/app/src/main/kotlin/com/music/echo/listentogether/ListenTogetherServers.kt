@@ -39,28 +39,7 @@ object ListenTogetherServers {
   val servers: List<ListenTogetherServer>
     get() = _servers.value
 
-  init {
-    GlobalScope.launch(Dispatchers.IO) {
-      try {
-        val client = okhttp3.OkHttpClient()
-        val request = okhttp3.Request.Builder().url(SERVER_JSON_URL).build()
-        val response = client.newCall(request).execute()
-        response.body?.string()?.let { jsonString ->
-          val jsonObject = Json.parseToJsonElement(jsonString).jsonObject
-          val name = jsonObject["name"]?.jsonPrimitive?.content ?: "Hugging Face Sync"
-          val url =
-            jsonObject["serverUrl"]?.jsonPrimitive?.content
-              ?: "wss://devilmi-vivi-music-listen-together.hf.space"
-          val region = jsonObject["region"]?.jsonPrimitive?.content ?: "Global - VIVIDH"
-
-          _servers.value =
-            listOf(ListenTogetherServer(name = name, url = url, location = region, operator = ""))
-        }
-      } catch (e: Exception) {
-        // Fallback implicitly retained
-      }
-    }
-  }
+  // 128bit: Listen Together is removed, so the server list is never fetched from Echo's repo.
 
   val defaultServerUrl: String
     get() = servers.first().url

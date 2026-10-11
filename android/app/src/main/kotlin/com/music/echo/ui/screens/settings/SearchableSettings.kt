@@ -1750,12 +1750,6 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
     SearchableSetting("Local Backup", null, "Backup & Restore", "settings/backup_restore"),
     SearchableSetting("Equalizer", null, "Player and audio", "settings/equalizer"),
     SearchableSetting("Integrations", null, "Settings", "settings/integrations"),
-    SearchableSetting(
-      "Listen Together",
-      null,
-      "Integrations",
-      "settings/integrations/listen_together"
-    ),
     SearchableSetting("YouLyPlus", null, "Content", "settings/content"),
     SearchableSetting("PaxSenix", null, "Content", "settings/content"),
     SearchableSetting("Apple Music Inspired", null, "Appearance", "settings/appearance"),
@@ -2010,78 +2004,6 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
       stringResource(R.string.haptic_slider_feedback_desc),
       "Appearance",
       "settings/appearance/haptics"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_username),
-      stringResource(R.string.listen_together_username_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_create_room),
-      stringResource(R.string.listen_together_create_room_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_join_room),
-      stringResource(R.string.listen_together_join_room_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_blocked_users),
-      stringResource(R.string.listen_together_blocked_users_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_server_url),
-      stringResource(R.string.listen_together_server_url_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_auto_approval),
-      stringResource(R.string.listen_together_auto_approval_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_sync_volume),
-      stringResource(R.string.listen_together_sync_volume_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_smart_resync),
-      stringResource(R.string.listen_together_smart_resync_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_view_logs),
-      stringResource(R.string.listen_together_view_logs_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together),
-      stringResource(R.string.listen_together_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_logs),
-      stringResource(R.string.listen_together_logs_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
-    ),
-    SearchableSetting(
-      stringResource(R.string.listen_together_choose_server),
-      stringResource(R.string.listen_together_choose_server_desc),
-      "Listen Together",
-      "settings/integrations/listen_together"
     ),
     SearchableSetting("Data Saver Mode (Beta)", null, "Player and audio", "settings/player"),
     SearchableSetting(
