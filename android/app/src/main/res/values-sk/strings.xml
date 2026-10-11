@@ -425,8 +425,8 @@
     <string name="recognition_notification_failed">Rozpoznávanie zlyhalo</string>
     <string name="listen_on_echo_music">Počúvať v 128bit Music</string>
     <string name="qs_tile_music_recognizer">Rozpoznať hudbu</string>
-    <string name="echo_brain_beta">Echo Brain (Beta)</string>
-    <string name="echo_brain_enable">Povoliť Echo Brain</string>
+    <string name="echo_brain_beta">128bit Brain (Beta)</string>
+    <string name="echo_brain_enable">Povoliť 128bit Brain</string>
     <string name="echo_brain_enable_desc">Automaticky pridávať odporúčania umelej inteligencie podľa vašich návykov pri počúvaní</string>
     <string name="echo_brain_profile_statistics">Štatistiky profilu</string>
     <string name="echo_brain_learning_level">Úroveň učenia</string>
@@ -453,9 +453,9 @@
     <string name="listenbrainz_scrobbling">Scrobbling cez ListenBrainz</string>
     <string name="listenbrainz_scrobbling_description">Automaticky odosielať vypočuté skladby do služby ListenBrainz</string>
     <string name="set_listenbrainz_token">Nastaviť token ListenBrainz</string>
-    <string name="youtube_decryption_settings">Echo Extractor</string>
+    <string name="youtube_decryption_settings">128bit Extractor</string>
     <string name="youtube_decryption_desc">Konfigurovať nastavenia extraktora</string>
-    <string name="youtube_decryption_support">Echo Extractor</string>
+    <string name="youtube_decryption_support">128bit Extractor</string>
     <string name="youtube_decryption_support_desc">Automaticky extrahuje konfigurácie prehrávania služby YouTube. Trvalo nastavené ako aktívne.</string>
     <string name="force_update_cipher">Vynútiť aktualizáciu konfigurácií</string>
     <string name="force_update_cipher_desc">Stiahnuť najnovšie mapovania prepísania extraktora. Limit je 3 aktualizácie za deň.</string>

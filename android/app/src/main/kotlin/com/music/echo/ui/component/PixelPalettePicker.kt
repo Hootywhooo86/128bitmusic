@@ -112,5 +112,5 @@ private fun PixelPalette.blurb(): String =
     PixelPalette.PICO -> "Fantasy-console navy with bright pops."
     PixelPalette.CONSOLE -> "Grey console with red, blue and gold."
     PixelPalette.ARCTIC -> "Light and icy blue."
-    PixelPalette.ECHO_DYNAMIC -> "Echo's original colors. Mode and color picker below apply."
+    PixelPalette.ECHO_DYNAMIC -> "Colors from your wallpaper. Mode and color picker below apply."
   }

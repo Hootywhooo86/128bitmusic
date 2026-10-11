@@ -69,7 +69,7 @@ enum class PixelPalette(
     Color(0xFFE40058), Color(0xFF3CBCFC), Color(0xFFF8B800)),
   ARCTIC("ARCTIC", false, Color(0xFFEAF6FF), Color(0xFFD4E8F7), Color(0xFF0E1A2B),
     Color(0xFF0066CC), Color(0xFF00A0A0), Color(0xFF7A4DFF)),
-  ECHO_DYNAMIC("ECHO COLORS", true, Color(0xFF0B0B16), Color(0xFF141428), Color(0xFFF4F1FF),
+  ECHO_DYNAMIC("MATERIAL YOU", true, Color(0xFF0B0B16), Color(0xFF141428), Color(0xFFF4F1FF),
     DefaultThemeColor, DefaultThemeColor, DefaultThemeColor);
 
   /** Swatches shown in the palette picker. */

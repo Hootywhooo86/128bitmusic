@@ -343,7 +343,7 @@ fun UpdateScreen(navController: NavHostController) {
                     } else {
                       val urlToDownload =
                         currentStatus.apkUrl
-                          ?: "https://github.com/EchoMusicApp/Echo-Music/releases/download/${currentStatus.version}/echomusic.apk"
+                          ?: "https://github.com/Hootywhooo86/128bitmusic/releases/download/${currentStatus.version}/128bitmusic${currentStatus.version}.apk"
 
                       val constraints =
                         Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
@@ -583,8 +583,8 @@ fun saveUpdateAvailableState(context: Context, available: Boolean) {
 
 fun getAutoUpdateCheckSetting(context: Context): Boolean {
   val sharedPrefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-  // 128bit: off by default; Echo's update feed points at Echo's own releases, not ours.
-  return sharedPrefs.getBoolean(KEY_AUTO_UPDATE_CHECK, false)
+  // 128bit: the update feed is our own GitHub releases (v001, v002, ...), so check by default.
+  return sharedPrefs.getBoolean(KEY_AUTO_UPDATE_CHECK, true)
 }
 
 fun saveAutoUpdateCheckSetting(context: Context, enabled: Boolean) {
@@ -677,7 +677,7 @@ suspend fun checkForUpdate(
 ) {
   withContext(Dispatchers.IO) {
     try {
-      val url = URL("https://api.github.com/repos/EchoMusicApp/Echo-Music/releases/latest")
+      val url = URL("https://api.github.com/repos/Hootywhooo86/128bitmusic/releases/latest")
       val json = url.openStream().bufferedReader().use { it.readText() }
       val targetRelease = JSONObject(json)
 
@@ -697,7 +697,7 @@ suspend fun checkForUpdate(
         try {
           val changelogUrl =
             URL(
-              "https://github.com/EchoMusicApp/Echo-Music/releases/download/$tagWithPrefix/changelog.json"
+              "https://github.com/Hootywhooo86/128bitmusic/releases/download/$tagWithPrefix/changelog.json"
             )
           val changelogJson = changelogUrl.openStream().bufferedReader().use { it.readText() }
           val changelogData = JSONObject(changelogJson)
@@ -817,7 +817,7 @@ suspend fun fetchChangelogForVersion(currentVersion: String): WhatsNewInfo? =
     try {
       val cleanCurrent = currentVersion.removePrefix("b").removePrefix("v").trim()
       val releasesJson =
-        openTimedStream("https://api.github.com/repos/EchoMusicApp/Echo-Music/releases")
+        openTimedStream("https://api.github.com/repos/Hootywhooo86/128bitmusic/releases")
           .bufferedReader()
           .use { it.readText() }
       val releases = JSONArray(releasesJson)
@@ -839,7 +839,7 @@ suspend fun fetchChangelogForVersion(currentVersion: String): WhatsNewInfo? =
       try {
         val changelogJson =
           openTimedStream(
-              "https://github.com/EchoMusicApp/Echo-Music/releases/download/$tag/changelog.json"
+              "https://github.com/Hootywhooo86/128bitmusic/releases/download/$tag/changelog.json"
             )
             .bufferedReader()
             .use { it.readText() }

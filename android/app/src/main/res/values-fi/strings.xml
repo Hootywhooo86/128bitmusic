@@ -404,8 +404,8 @@
     <string name="recognition_notification_failed">Tunnistus epäonnistui</string>
     <string name="listen_on_echo_music">Kuuntele 128bit Musicissa</string>
     <string name="qs_tile_music_recognizer">Tunnista musiikki</string>
-    <string name="echo_brain_beta">Echo Brain (beeta)</string>
-    <string name="echo_brain_enable">Ota Echo Brain käyttöön</string>
+    <string name="echo_brain_beta">128bit Brain (beeta)</string>
+    <string name="echo_brain_enable">Ota 128bit Brain käyttöön</string>
     <string name="echo_brain_enable_desc">Lisää automaattisesti tekoälysuosituksia kuuntelutottumustesi perusteella</string>
     <string name="echo_brain_profile_statistics">Profiilin tilastot</string>
     <string name="echo_brain_learning_level">Oppimistaso</string>
@@ -432,9 +432,9 @@
     <string name="listenbrainz_scrobbling">ListenBrainz-skrobblaus</string>
     <string name="listenbrainz_scrobbling_description">Lähetä kuuntelemasi kappaleet automaattisesti ListenBrainziin</string>
     <string name="set_listenbrainz_token">Aseta ListenBrainz-tunniste</string>
-    <string name="youtube_decryption_settings">Echo Extractor</string>
+    <string name="youtube_decryption_settings">128bit Extractor</string>
     <string name="youtube_decryption_desc">Määritä poimijan asetukset</string>
-    <string name="youtube_decryption_support">Echo Extractor</string>
+    <string name="youtube_decryption_support">128bit Extractor</string>
     <string name="youtube_decryption_support_desc">Poimii YouTuben toistomääritykset automaattisesti. Lukittu aktiiviseksi.</string>
     <string name="force_update_cipher">Pakota määritysten päivitys</string>
     <string name="force_update_cipher_desc">Lataa uusimmat poimijan ohitusmääritykset. Enintään 3 päivitystä päivässä.</string>

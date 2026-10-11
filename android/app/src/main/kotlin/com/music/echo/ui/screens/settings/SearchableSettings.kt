@@ -2316,12 +2316,8 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
     ),
 
     // About Screen - Social & Support Links
-    SearchableSetting("Website", "Visit the Echo Music website", "About", "settings/about"),
-    SearchableSetting("Instagram", "Follow Echo Music on Instagram", "About", "settings/about"),
-    SearchableSetting("X (Twitter)", "Follow Echo Music on X", "About", "settings/about"),
-    SearchableSetting("Buy Me a Coffee", "Support the developer", "About", "settings/about"),
-    SearchableSetting("Patreon", "Support the developer on Patreon", "About", "settings/about"),
-    SearchableSetting("UPI", "Support the developer via UPI", "About", "settings/about"),
-    SearchableSetting("Discord", "Join the Echo Music community", "About", "settings/about"),
+    SearchableSetting("Ko-fi", "Buy me a Ko-fi", "About", "settings/about"),
+    SearchableSetting("Source code", "128bit Music on GitHub", "About", "settings/about"),
+    SearchableSetting("Credits", "Based on Echo Music, GPL-3.0", "About", "settings/about"),
   )
 }

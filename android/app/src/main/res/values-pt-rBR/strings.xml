@@ -415,8 +415,8 @@
     <string name="recognition_notification_failed">Falha no reconhecimento</string>
     <string name="listen_on_echo_music">Ouvir no 128bit Music</string>
     <string name="qs_tile_music_recognizer">Reconhecer música</string>
-    <string name="echo_brain_beta">Echo Brain (Beta)</string>
-    <string name="echo_brain_enable">Ativar o Echo Brain</string>
+    <string name="echo_brain_beta">128bit Brain (Beta)</string>
+    <string name="echo_brain_enable">Ativar o 128bit Brain</string>
     <string name="echo_brain_enable_desc">Adicione automaticamente recomendações de IA com base nos seus hábitos de audição</string>
     <string name="echo_brain_profile_statistics">Estatísticas do perfil</string>
     <string name="echo_brain_learning_level">Nível de aprendizado</string>
@@ -443,9 +443,9 @@
     <string name="listenbrainz_scrobbling">Scrobbling do ListenBrainz</string>
     <string name="listenbrainz_scrobbling_description">Envie automaticamente as faixas ouvidas para o ListenBrainz</string>
     <string name="set_listenbrainz_token">Definir token do ListenBrainz</string>
-    <string name="youtube_decryption_settings">Echo Extractor</string>
+    <string name="youtube_decryption_settings">128bit Extractor</string>
     <string name="youtube_decryption_desc">Configure as opções do extrator</string>
-    <string name="youtube_decryption_support">Echo Extractor</string>
+    <string name="youtube_decryption_support">128bit Extractor</string>
     <string name="youtube_decryption_support_desc">Extrai automaticamente as configurações de reprodução do YouTube. Esta opção permanece sempre ativa.</string>
     <string name="force_update_cipher">Forçar atualização das configurações</string>
     <string name="force_update_cipher_desc">Baixe os mapeamentos de substituição mais recentes do extrator. Limitado a 3 atualizações por dia.</string>

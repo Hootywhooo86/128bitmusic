@@ -429,8 +429,8 @@
     <string name="recognition_notification_failed">Не ўдалося распазнаць</string>
     <string name="listen_on_echo_music">Слухаць у 128bit Music</string>
     <string name="qs_tile_music_recognizer">Распазнаць музыку</string>
-    <string name="echo_brain_beta">Echo Brain (бэта-версія)</string>
-    <string name="echo_brain_enable">Уключыць Echo Brain</string>
+    <string name="echo_brain_beta">128bit Brain (бэта-версія)</string>
+    <string name="echo_brain_enable">Уключыць 128bit Brain</string>
     <string name="echo_brain_enable_desc">Аўтаматычна дадаваць рэкамендацыі ШІ на аснове вашых звычак праслухоўвання</string>
     <string name="echo_brain_profile_statistics">Статыстыка профілю</string>
     <string name="echo_brain_learning_level">Узровень навучання</string>
@@ -457,9 +457,9 @@
     <string name="listenbrainz_scrobbling">Скроблінг ListenBrainz</string>
     <string name="listenbrainz_scrobbling_description">Аўтаматычна адпраўляць праслуханыя кампазіцыі ў ListenBrainz</string>
     <string name="set_listenbrainz_token">Задаць токен ListenBrainz</string>
-    <string name="youtube_decryption_settings">Echo Extractor</string>
+    <string name="youtube_decryption_settings">128bit Extractor</string>
     <string name="youtube_decryption_desc">Наладзіць параметры экстрактара</string>
-    <string name="youtube_decryption_support">Echo Extractor</string>
+    <string name="youtube_decryption_support">128bit Extractor</string>
     <string name="youtube_decryption_support_desc">Аўтаматычна здабывае канфігурацыі прайгравання YouTube. Заўсёды ўключана.</string>
     <string name="force_update_cipher">Прымусова абнавіць канфігурацыі</string>
     <string name="force_update_cipher_desc">Спампаваць найноўшыя перавызначэнні адпаведнасцей экстрактара. Не больш за 3 абнаўленні на дзень.</string>

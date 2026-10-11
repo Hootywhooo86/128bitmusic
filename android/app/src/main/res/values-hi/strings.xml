@@ -440,9 +440,9 @@
     <string name="listenbrainz_scrobbling_description">अपने सुने गए ट्रैक स्वचालित रूप से ListenBrainz पर सबमिट करें</string>
     <string name="export_directory_unavailable">इस डिवाइस पर निर्यात निर्देशिका तक पहुँचने में असमर्थ। कृपया मैन्युअल रूप से एक सेट करें।</string>
     <string name="set_listenbrainz_token">ListenBrainz टोकन सेट करें</string>
-    <string name="youtube_decryption_settings">Echo Extractor</string>
+    <string name="youtube_decryption_settings">128bit Extractor</string>
     <string name="youtube_decryption_desc">एक्सट्रैक्टर सेटिंग्स कॉन्फ़िगर करें</string>
-    <string name="youtube_decryption_support">Echo Extractor</string>
+    <string name="youtube_decryption_support">128bit Extractor</string>
     <string name="youtube_decryption_support_desc">YouTube प्लेबैक कॉन्फ़िगरेशन स्वचालित रूप से निकालता है। सक्रिय पर लॉक।</string>
     <string name="force_update_cipher">कॉन्फ़िगरेशन अपडेट करने के लिए बाध्य करें</string>
     <string name="force_update_cipher_desc">नवीनतम एक्सट्रैक्टर ओवरराइड मैपिंग डाउनलोड करें। प्रति दिन 3 अपडेट तक सीमित।</string>

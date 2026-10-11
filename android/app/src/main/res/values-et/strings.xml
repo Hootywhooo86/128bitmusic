@@ -404,8 +404,8 @@
     <string name="recognition_notification_failed">Tuvastamine ebaõnnestus</string>
     <string name="listen_on_echo_music">Kuula 128bit Musicus</string>
     <string name="qs_tile_music_recognizer">Tuvasta muusika</string>
-    <string name="echo_brain_beta">Echo Brain (beeta)</string>
-    <string name="echo_brain_enable">Luba Echo Brain</string>
+    <string name="echo_brain_beta">128bit Brain (beeta)</string>
+    <string name="echo_brain_enable">Luba 128bit Brain</string>
     <string name="echo_brain_enable_desc">Lisa automaatselt tehisintellekti soovitusi, lähtudes sinu kuulamisharjumustest</string>
     <string name="echo_brain_profile_statistics">Profiili statistika</string>
     <string name="echo_brain_learning_level">Õppetase</string>
@@ -432,9 +432,9 @@
     <string name="listenbrainz_scrobbling">ListenBrainz scrobbling</string>
     <string name="listenbrainz_scrobbling_description">Esita automaatselt kuulatud lood ListenBrainzile</string>
     <string name="set_listenbrainz_token">Määra ListenBrainz luba</string>
-    <string name="youtube_decryption_settings">Echo Extractor</string>
+    <string name="youtube_decryption_settings">128bit Extractor</string>
     <string name="youtube_decryption_desc">Konfigureeri ekstraktori seaded</string>
-    <string name="youtube_decryption_support">Echo Extractor</string>
+    <string name="youtube_decryption_support">128bit Extractor</string>
     <string name="youtube_decryption_support_desc">Ekstraktib automaatselt YouTube taasesituse konfiguratsioonid. Lukustatud kui aktiivne.</string>
     <string name="force_update_cipher">Sunni konfiguratsioonide värskendamine</string>
     <string name="force_update_cipher_desc">Laadi alla uusimad ekstraktori ülekirjutamise kaardistused. Piiratud 3 värskendusega päevas.</string>
