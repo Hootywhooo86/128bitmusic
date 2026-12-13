@@ -623,7 +623,7 @@
     <string name="playback_progress">Playback progress</string>
     <string name="widget_playing_on">Playing on</string>
     <string name="widget_this_phone">This Phone</string>
-    <string name="widget_echo_music">128bit Music</string>
+    <string name="widget_echo_music">128bitLife Music</string>
     <string name="widget_queue">Queue</string>
     <string name="widget_cast">Cast</string>
     <string name="widget_options">More options</string>
@@ -744,7 +744,7 @@
     <string name="ai_lyrics_translation">AI Hub</string>
     <string name="contribute_to_lossless">Contribute to Lossless Music</string>
     <string name="lossless_music_hub">Lossless Music Hub</string>
-    <string name="lossless_desc">Add high-fidelity lossless .flac audio to the 128bit Music ecosystem. Max file size: 99MB.</string>
+    <string name="lossless_desc">Add high-fidelity lossless .flac audio to the 128bitLife Music ecosystem. Max file size: 99MB.</string>
     <string name="login_with_github">Log in with GitHub</string>
     <string name="lossless_audio_file">Lossless Audio File</string>
     <string name="choose_file">Choose .flac file (Max 99MB)</string>
@@ -856,7 +856,7 @@
     <string name="delete_from_history">Delete from history</string>
     <string name="re_listen">Re-listen</string>
     <string name="hold_to_recognize">Hold search icon to recognize music</string>
-    <string name="play_on_app">Play on 128bit Music</string>
+    <string name="play_on_app">Play on 128bitLife Music</string>
     <string name="recognized_track">Recognized Track</string>
 
     <!-- CSV Import Strings -->

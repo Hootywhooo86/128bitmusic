@@ -188,7 +188,7 @@ class ChunkedDataSource(
   }
 
   private companion object {
-    const val TAG = "EchoMusic"
+    const val TAG = "BitMusic"
 
     /** Enough to ride out a truncated range, not enough to hang on a dead one. */
     const val MAX_EMPTY_RANGES = 3

@@ -12,7 +12,7 @@ import com.bit128.music.LocalPlayerConnection
 import com.bit128.music.applecanvas.AppleMusicCanvasProvider
 import com.bit128.music.canvas.CanvasArtwork
 import com.bit128.music.canvas.TidalCanvasProvider
-import com.bit128.music.echomusiccanvas.echomusicCanvasProvider
+import com.bit128.music.lifecanvas.echomusicCanvasProvider
 import com.bit128.music.ui.player.CanvasArtworkPlaybackCache
 import com.bit128.music.ui.player.CanvasArtworkPlayer
 import com.bit128.music.ui.player.normalizeCanvasArtistName

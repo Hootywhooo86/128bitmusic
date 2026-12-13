@@ -1,16 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 128bitLife Music pixel icon (arrow_back), 16x16 grid. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24.0dip"
-    android:height="24.0dip"
-    android:autoMirrored="true"
-    android:viewportWidth="68.0"
-    android:viewportHeight="68.0">
-    <group
-        android:scaleX="3.0"
-        android:scaleY="3.0"
-        android:translateX="-1.5"
-        android:translateY="-2.5">
-        <path
-            android:fillColor="@android:color/white"
-            android:pathData="M20,11L7.8,11l5.6,-5.6L12,4l-8,8l8,8l1.4,-1.4L7.8,13L20,13L20,11z" />
-    </group>
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16"
+    android:autoMirrored="true">
+  <path android:fillColor="@android:color/white" android:pathData="M7,2h2v1h-2zM6,3h3v1h-3zM5,4h3v1h-3zM4,5h3v1h-3zM3,6h3v1h-3zM2,7h13v1h-13zM2,8h13v1h-13zM3,9h3v1h-3zM4,10h3v1h-3zM5,11h3v1h-3zM6,12h3v1h-3zM7,13h2v1h-2z"/>
 </vector>

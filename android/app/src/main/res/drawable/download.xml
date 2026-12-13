@@ -1,9 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 128bitLife Music pixel icon (download), 16x16 grid. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24.0dip"
-    android:height="24.0dip"
-    android:viewportWidth="960.0"
-    android:viewportHeight="960.0">
-    <path
-        android:fillColor="@android:color/white"
-        android:pathData="M240,800Q207,800 183.5,776.5Q160,753 160,720L160,600L240,600L240,720Q240,720 240,720Q240,720 240,720L720,720Q720,720 720,720Q720,720 720,720L720,600L800,600L800,720Q800,753 776.5,776.5Q753,800 720,800L240,800ZM480,640L280,440L336,382L440,486L440,160L520,160L520,486L624,382L680,440L480,640Z" />
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+  <path android:fillColor="@android:color/white" android:pathData="M7,1h2v1h-2zM7,2h2v1h-2zM7,3h2v1h-2zM7,4h2v1h-2zM7,5h2v1h-2zM3,6h10v1h-10zM4,7h8v1h-8zM5,8h6v1h-6zM6,9h4v1h-4zM1,10h2v1h-2zM7,10h2v1h-2zM13,10h2v1h-2zM1,11h2v1h-2zM13,11h2v1h-2zM1,12h2v1h-2zM13,12h2v1h-2zM1,13h14v1h-14zM1,14h14v1h-14z"/>
 </vector>

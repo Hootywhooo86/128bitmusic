@@ -134,7 +134,7 @@
 
                 <data android:scheme="http" />
                 <data android:scheme="https" />
-                <data android:host="share.echomusic.fun" />
+                <data android:host="share.updates.fun" />
                 <data android:pathPrefix="/" />
             </intent-filter>
 
@@ -499,7 +499,7 @@
 
         <!-- Echo Modern Widget (4x2) -->
         <receiver
-            android:name=".widget.EchoModernWidgetReceiver"
+            android:name=".widget.BitModernWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_modern_name">
             <intent-filter>
@@ -517,7 +517,7 @@
 
         <!-- Echo Compact Glow Widget (2x2) -->
         <receiver
-            android:name=".widget.EchoSquareWidgetReceiver"
+            android:name=".widget.BitSquareWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_square_name">
             <intent-filter>
@@ -535,7 +535,7 @@
 
         <!-- Echo Showcase Card Widget (4x4) -->
         <receiver
-            android:name=".widget.EchoShowcaseWidgetReceiver"
+            android:name=".widget.BitShowcaseWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_showcase_name">
             <intent-filter>
@@ -553,7 +553,7 @@
 
         <!-- Echo Slim Pill Strip Widget (4x1) -->
         <receiver
-            android:name=".widget.EchoSlimWidgetReceiver"
+            android:name=".widget.BitSlimWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_slim_name">
             <intent-filter>
@@ -571,7 +571,7 @@
 
         <!-- Echo Vinyl Square Turntable Widget (2x2/3x3) -->
         <receiver
-            android:name=".widget.EchoVinylWidgetReceiver"
+            android:name=".widget.BitVinylWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_vinyl_name">
             <intent-filter>
@@ -589,7 +589,7 @@
 
         <!-- Echo Vintage Cream Turntable Widget (4x2) -->
         <receiver
-            android:name=".widget.EchoVintageWidgetReceiver"
+            android:name=".widget.BitVintageWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_vintage_name">
             <intent-filter>
@@ -607,7 +607,7 @@
 
         <!-- Echo Adaptive Player Widget (2-in-1 Compact / Expanded Queue) -->
         <receiver
-            android:name=".widget.EchoAdaptiveWidgetReceiver"
+            android:name=".widget.BitAdaptiveWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_adaptive_name">
             <intent-filter>

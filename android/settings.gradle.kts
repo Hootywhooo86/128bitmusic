@@ -29,7 +29,7 @@ include(
     ":shazamkit",
     ":artistvideo",
     ":canvas",
-    ":echomusiccanvas",
+    ":lifecanvas",
     ":applecanvas",
     ":unison",
     ":core",

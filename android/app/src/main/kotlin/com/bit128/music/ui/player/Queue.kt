@@ -126,8 +126,8 @@ import com.bit128.music.constants.PlayerBackgroundStyle
 import com.bit128.music.constants.QueueEditLockKey
 import com.bit128.music.constants.ShowCommentButtonKey
 import com.bit128.music.constants.UseNewPlayerDesignKey
-import com.bit128.music.echomusic.AudioDeviceBottomSheet
-import com.bit128.music.echomusic.isBluetoothHeadphoneConnected
+import com.bit128.music.updates.AudioDeviceBottomSheet
+import com.bit128.music.updates.isBluetoothHeadphoneConnected
 import com.bit128.music.extensions.metadata
 import com.bit128.music.extensions.move
 import com.bit128.music.extensions.toggleRepeatMode

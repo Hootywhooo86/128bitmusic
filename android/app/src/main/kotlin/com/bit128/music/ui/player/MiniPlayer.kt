@@ -119,8 +119,8 @@ import com.bit128.music.constants.SwipeThumbnailKey
 import com.bit128.music.constants.ThumbnailCornerRadius
 import com.bit128.music.constants.UseFloatingNavBarKey
 import com.bit128.music.constants.UseNewMiniPlayerDesignKey
-import com.bit128.music.echomusic.AudioDeviceBottomSheet
-import com.bit128.music.echomusic.isBluetoothHeadphoneConnected
+import com.bit128.music.updates.AudioDeviceBottomSheet
+import com.bit128.music.updates.isBluetoothHeadphoneConnected
 import com.bit128.music.listentogether.ListenTogetherManager
 import com.bit128.music.models.MediaMetadata
 import com.bit128.music.playback.CastConnectionHandler

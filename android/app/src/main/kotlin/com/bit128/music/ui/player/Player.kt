@@ -205,10 +205,10 @@ import com.bit128.music.constants.SwipeLyricsKey
 import com.bit128.music.constants.ThumbnailCornerRadius
 import com.bit128.music.constants.UseNewPlayerDesignKey
 import com.bit128.music.db.entities.LyricsEntity
-import com.bit128.music.echomusic.getConnectedBluetoothDeviceName
-import com.bit128.music.echomusic.isBuds
-import com.bit128.music.echomusic.isSpeaker
-import com.bit128.music.echomusiccanvas.echomusicCanvasProvider
+import com.bit128.music.updates.getConnectedBluetoothDeviceName
+import com.bit128.music.updates.isBuds
+import com.bit128.music.updates.isSpeaker
+import com.bit128.music.lifecanvas.echomusicCanvasProvider
 import com.bit128.music.extensions.SwipeGesture
 import com.bit128.music.extensions.togglePlayPause
 import com.bit128.music.models.MediaMetadata

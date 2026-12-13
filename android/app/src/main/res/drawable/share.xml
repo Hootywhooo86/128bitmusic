@@ -1,15 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 128bitLife Music pixel icon (share), 16x16 grid. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24.0dip"
-    android:height="24.0dip"
-    android:autoMirrored="true"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16"
     android:tint="@android:color/white"
-    android:viewportWidth="24.0"
-    android:viewportHeight="24.0">
-    <path
-        android:fillColor="@android:color/white"
-        android:pathData="M15,5.63L20.66,12L15,18.37V15v-1h-1c-3.96,0 -7.14,1 -9.75,3.09c1.84,-4.07 5.11,-6.4 9.89,-7.1L15,9.86V9V5.63M14,3v6C6.22,10.13 3.11,15.33 2,21c2.78,-3.97 6.44,-6 12,-6v6l8,-9L14,3L14,3z"
-        android:strokeWidth="0.8"
-        android:strokeColor="#ff000000"
-        android:strokeLineCap="butt"
-        android:strokeLineJoin="miter" />
+    android:autoMirrored="true">
+  <path android:fillColor="@android:color/white" android:pathData="M11,0h4v1h-4zM11,1h4v1h-4zM11,2h4v1h-4zM10,3h5v1h-5zM8,4h2v1h-2zM6,5h2v1h-2zM0,6h6v1h-6zM0,7h4v1h-4zM0,8h4v1h-4zM0,9h6v1h-6zM6,10h2v1h-2zM8,11h2v1h-2zM10,12h5v1h-5zM11,13h4v1h-4zM11,14h4v1h-4zM11,15h4v1h-4z"/>
 </vector>

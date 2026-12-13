@@ -45,10 +45,10 @@ import com.bit128.music.ui.utils.backToMain
 
 private const val RepoUrl = "https://github.com/Hootywhooo86/128bitmusic"
 private const val KofiUrl = "https://ko-fi.com/128bit"
-private const val EchoUrl = "https://github.com/EchoMusicApp/Echo-Music"
+private const val BitUrl = "https://github.com/BitLifeApp/Echo-Music"
 
 /**
- * 128bit Music's About page. The app is a modified version of Echo Music (GPL-3.0); the credit
+ * 128bitLife Music's About page. The app is a modified version of Echo Music (GPL-3.0); the credit
  * and license links below are required and must stay.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,10 +90,10 @@ fun AboutScreen(
       Spacer(Modifier.height(8.dp))
       Image(
         painter = painterResource(R.drawable.ic_128bit_logo_foreground),
-        contentDescription = "128bit Music logo",
+        contentDescription = "128bitLife Music logo",
         modifier = Modifier.size(160.dp).clip(PixelCornerShape(12.dp)).background(Color.Black)
       )
-      Text("128bit Music", style = MaterialTheme.typography.headlineMedium)
+      Text("128bitLife Music", style = MaterialTheme.typography.headlineMedium)
       Text(
         BuildConfig.VERSION_NAME,
         style = MaterialTheme.typography.labelLarge,
@@ -138,8 +138,8 @@ fun AboutScreen(
             Material3SettingsItem(
               icon = painterResource(R.drawable.favorite),
               title = { Text("Based on Echo Music") },
-              description = { Text("By iad1tya and contributors. 128bit Music is a modified version.") },
-              onClick = { uriHandler.openUri(EchoUrl) }
+              description = { Text("By iad1tya and contributors. 128bitLife Music is a modified version.") },
+              onClick = { uriHandler.openUri(BitUrl) }
             ),
             Material3SettingsItem(
               icon = painterResource(R.drawable.license_echo),

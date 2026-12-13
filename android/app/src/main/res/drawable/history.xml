@@ -1,9 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 128bitLife Music pixel icon (history), 16x16 grid. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:height="24dp"
     android:width="24dp"
-    android:viewportWidth="960.0"
-    android:viewportHeight="960.0">
-    <path
-        android:fillColor="@android:color/white"
-        android:pathData="M480,840q-138,0 -240.5,-91.5T122,520h82q14,104 92.5,172T480,760q117,0 198.5,-81.5T760,480q0,-117 -81.5,-198.5T480,200q-69,0 -129,32t-101,88h110v80L120,400v-240h80v94q51,-64 124.5,-99T480,120q75,0 140.5,28.5t114,77q48.5,48.5 77,114T840,480q0,75 -28.5,140.5t-77,114q-48.5,48.5 -114,77T480,840ZM592,648L440,496v-216h80v184l128,128 -56,56Z" />
+    android:height="24dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+  <path android:fillColor="@android:color/white" android:pathData="M4,1h8v1h-8zM3,2h3v1h-3zM10,2h3v1h-3zM2,3h2v1h-2zM12,3h2v1h-2zM1,4h2v1h-2zM7,4h2v1h-2zM13,4h2v1h-2zM1,5h2v1h-2zM7,5h2v1h-2zM13,5h2v1h-2zM1,6h1v1h-1zM7,6h2v1h-2zM14,6h1v1h-1zM1,7h1v1h-1zM7,7h2v1h-2zM14,7h1v1h-1zM1,8h1v1h-1zM7,8h5v1h-5zM14,8h1v1h-1zM1,9h1v1h-1zM8,9h4v1h-4zM14,9h1v1h-1zM1,10h2v1h-2zM13,10h2v1h-2zM1,11h2v1h-2zM13,11h2v1h-2zM2,12h2v1h-2zM12,12h2v1h-2zM3,13h3v1h-3zM10,13h3v1h-3zM4,14h8v1h-8z"/>
 </vector>

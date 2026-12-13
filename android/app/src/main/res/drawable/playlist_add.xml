@@ -1,9 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 128bitLife Music pixel icon (playlist_add), 16x16 grid. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24.0dip"
-    android:height="24.0dip"
-    android:viewportWidth="960.0"
-    android:viewportHeight="960.0">
-    <path
-        android:fillColor="@android:color/white"
-        android:pathData="M120,640L120,560L400,560L400,640L120,640ZM120,480L120,400L560,400L560,480L120,480ZM120,320L120,240L560,240L560,320L120,320ZM640,800L640,640L480,640L480,560L640,560L640,400L720,400L720,560L880,560L880,640L720,640L720,800L640,800Z" />
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+  <path android:fillColor="@android:color/white" android:pathData="M1,2h10v1h-10zM1,3h10v1h-10zM1,6h10v1h-10zM1,7h10v1h-10zM11,9h2v1h-2zM1,10h6v1h-6zM11,10h2v1h-2zM1,11h6v1h-6zM8,11h8v1h-8zM8,12h8v1h-8zM11,13h2v1h-2zM11,14h2v1h-2zM11,15h2v1h-2z"/>
 </vector>

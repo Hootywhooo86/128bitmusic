@@ -91,7 +91,7 @@ import com.bit128.music.constants.RotatingThumbnailKey
 import com.bit128.music.constants.SwipeThumbnailKey
 import com.bit128.music.constants.ThumbnailCornerRadius
 import com.bit128.music.constants.ThumbnailCornerRadiusKey
-import com.bit128.music.echomusiccanvas.echomusicCanvasProvider
+import com.bit128.music.lifecanvas.echomusicCanvasProvider
 import com.bit128.music.extensions.metadata
 import com.bit128.music.listentogether.RoomRole
 import com.bit128.music.ui.utils.resize

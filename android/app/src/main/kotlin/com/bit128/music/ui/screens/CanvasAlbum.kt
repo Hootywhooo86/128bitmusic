@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 import com.bit128.music.applecanvas.AppleMusicCanvasProvider
 import com.bit128.music.canvas.CanvasArtwork
 import com.bit128.music.canvas.TidalCanvasProvider
-import com.bit128.music.echomusiccanvas.echomusicCanvasProvider
+import com.bit128.music.lifecanvas.echomusicCanvasProvider
 import com.bit128.music.ui.player.CanvasArtworkPlaybackCache
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers

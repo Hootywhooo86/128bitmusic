@@ -126,7 +126,7 @@ import com.bit128.music.db.entities.RelatedSongMap
 import com.bit128.music.db.entities.Song
 import com.bit128.music.di.DownloadCache
 import com.bit128.music.di.PlayerCache
-import com.bit128.music.echomusic.updater.downloadmanager.EchoNotificationProvider
+import com.bit128.music.updates.updater.downloadmanager.BitNotificationProvider
 import com.bit128.music.eq.EqualizerService
 import com.bit128.music.eq.audio.AutomixDuckAudioProcessor
 import com.bit128.music.eq.audio.CustomEqualizerAudioProcessor
@@ -162,7 +162,7 @@ import com.bit128.music.utils.dataStore
 import com.bit128.music.utils.get
 import com.bit128.music.utils.isLocalMediaId
 import com.bit128.music.utils.reportException
-import com.bit128.music.widget.EchoMusicWidgetManager
+import com.bit128.music.widget.BitLifeWidgetManager
 import com.bit128.music.widget.MusicWidgetReceiver
 import com.bit128.music.widget.WidgetQueueItem
 import java.io.ObjectInputStream
@@ -224,7 +224,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
 
   @Inject lateinit var eqProfileRepository: EQProfileRepository
 
-  @Inject lateinit var widgetManager: com.bit128.music.widget.EchoMusicWidgetManager
+  @Inject lateinit var widgetManager: com.bit128.music.widget.BitLifeWidgetManager
 
   @Inject
   lateinit var listenTogetherManager: com.bit128.music.listentogether.ListenTogetherManager
@@ -629,7 +629,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     }
 
     setMediaNotificationProvider(
-      EchoNotificationProvider(this, { NOTIFICATION_ID }, CHANNEL_ID, R.string.music_player).apply {
+      BitNotificationProvider(this, { NOTIFICATION_ID }, CHANNEL_ID, R.string.music_player).apply {
         setSmallIcon(R.drawable.ic_launcher_nobg)
       },
     )
@@ -3860,7 +3860,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     val shareIntent =
       Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, "https://share.echomusic.fun/watch?v=$songId")
+        putExtra(Intent.EXTRA_TEXT, "https://share.updates.fun/watch?v=$songId")
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       }
     startActivity(

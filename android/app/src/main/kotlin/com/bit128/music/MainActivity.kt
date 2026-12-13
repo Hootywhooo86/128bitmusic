@@ -14,7 +14,7 @@ import android.os.Bundle
 import android.os.IBinder
 import android.provider.Settings
 import android.util.Log
-import com.bit128.music.echomusic.AudioDeviceBottomSheet
+import com.bit128.music.updates.AudioDeviceBottomSheet
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.WindowManager
@@ -176,11 +176,11 @@ import com.bit128.music.constants.UseFloatingNavBarKey
 import com.bit128.music.constants.UseNewMiniPlayerDesignKey
 import com.bit128.music.db.MusicDatabase
 import com.bit128.music.db.entities.SearchHistory
-import com.bit128.music.echomusic.UpdateNotificationHelper
-import com.bit128.music.echomusic.updater.checkForUpdate
-import com.bit128.music.echomusic.updater.getAutoUpdateCheckSetting
-import com.bit128.music.echomusic.updater.getUpdateNotificationsSetting
-import com.bit128.music.echomusic.updater.saveUpdateAvailableState
+import com.bit128.music.updates.UpdateNotificationHelper
+import com.bit128.music.updates.updater.checkForUpdate
+import com.bit128.music.updates.updater.getAutoUpdateCheckSetting
+import com.bit128.music.updates.updater.getUpdateNotificationsSetting
+import com.bit128.music.updates.updater.saveUpdateAvailableState
 import com.bit128.music.extensions.toEnum
 import com.bit128.music.models.toMediaMetadata
 import com.bit128.music.playback.DownloadUtil
@@ -493,7 +493,7 @@ class MainActivity : ComponentActivity() {
     var availableUpdateVersion by remember { androidx.compose.runtime.mutableStateOf("") }
     var availableUpdateChangelog by remember {
       androidx.compose.runtime.mutableStateOf<
-        List<com.bit128.music.echomusic.updater.ChangelogSection>
+        List<com.bit128.music.updates.updater.ChangelogSection>
       >(
         emptyList()
       )
@@ -502,7 +502,7 @@ class MainActivity : ComponentActivity() {
       androidx.compose.runtime.mutableStateOf<String?>(null)
     }
     var whatsNewInfo by remember {
-      androidx.compose.runtime.mutableStateOf<com.bit128.music.echomusic.updater.WhatsNewInfo?>(
+      androidx.compose.runtime.mutableStateOf<com.bit128.music.updates.updater.WhatsNewInfo?>(
         null
       )
     }
@@ -510,7 +510,7 @@ class MainActivity : ComponentActivity() {
     LaunchedEffect(Unit) {
       val currentVersion = BuildConfig.VERSION_NAME
       val lastSeenVersion =
-        com.bit128.music.echomusic.updater.getLastSeenChangelogVersion(context)
+        com.bit128.music.updates.updater.getLastSeenChangelogVersion(context)
 
       if (lastSeenVersion.isEmpty() || lastSeenVersion != currentVersion) {
         // Run migrations for fresh installs and updates
@@ -523,13 +523,13 @@ class MainActivity : ComponentActivity() {
       if (lastSeenVersion.isEmpty()) {
         // Fresh install, not an update — nothing "new" to show, so mark this
         // version seen right away rather than waiting on a dialog dismissal.
-        com.bit128.music.echomusic.updater.saveLastSeenChangelogVersion(context, currentVersion)
+        com.bit128.music.updates.updater.saveLastSeenChangelogVersion(context, currentVersion)
       } else if (lastSeenVersion != currentVersion) {
         // Only mark the version seen once its changelog is actually shown (see
         // onDismiss below) — if the fetch fails here, retry on the next launch
         // instead of losing that version's release notes forever.
         // 128bit: Echo's "What's New" comes from Echo's own GitHub releases, not ours, so skip it.
-        com.bit128.music.echomusic.updater.saveLastSeenChangelogVersion(context, currentVersion)
+        com.bit128.music.updates.updater.saveLastSeenChangelogVersion(context, currentVersion)
       }
     }
 
@@ -737,7 +737,7 @@ class MainActivity : ComponentActivity() {
       val hapticHelper = rememberHapticHelper()
 
       if (showUpdateDialog) {
-        com.bit128.music.echomusic.component.UpdateAvailableDialog(
+        com.bit128.music.updates.component.UpdateAvailableDialog(
           version = availableUpdateVersion,
           changelog = availableUpdateChangelog,
           description = availableUpdateDescription,
@@ -745,11 +745,11 @@ class MainActivity : ComponentActivity() {
         )
       } else {
         whatsNewInfo?.let { info ->
-          com.bit128.music.echomusic.updater.WhatsNewDialog(
+          com.bit128.music.updates.updater.WhatsNewDialog(
             version = BuildConfig.VERSION_NAME,
             info = info,
             onDismiss = {
-              com.bit128.music.echomusic.updater.saveLastSeenChangelogVersion(
+              com.bit128.music.updates.updater.saveLastSeenChangelogVersion(
                 context,
                 BuildConfig.VERSION_NAME,
               )
@@ -1148,7 +1148,7 @@ class MainActivity : ComponentActivity() {
 
         val currentTitle =
           when (navBackStackEntry?.destination?.route) {
-            Screens.Home.route -> "128bit Music"
+            Screens.Home.route -> "128bitLife Music"
             Screens.Search.route -> stringResource(R.string.search)
             Screens.Library.route -> stringResource(R.string.filter_library)
             Screens.ListenTogether.route -> stringResource(R.string.together)
@@ -1882,7 +1882,7 @@ class MainActivity : ComponentActivity() {
         val videoId =
           when {
             path == "watch" -> uri.getQueryParameter("v")
-            uri.host == "youtu.be" || uri.host == "share.echomusic.fun" ->
+            uri.host == "youtu.be" || uri.host == "share.updates.fun" ->
               uri.pathSegments.firstOrNull()
             else -> null
           }

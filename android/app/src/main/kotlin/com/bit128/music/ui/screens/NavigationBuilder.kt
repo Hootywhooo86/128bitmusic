@@ -20,9 +20,9 @@ import androidx.navigation.compose.dialog
 import androidx.navigation.navArgument
 import com.bit128.music.constants.DarkModeKey
 import com.bit128.music.constants.PureBlackKey
-import com.bit128.music.echomusic.changelog.ChangelogScreen
-import com.bit128.music.echomusic.commitscreen.CommitScreen
-import com.bit128.music.echomusic.updater.UpdateScreen
+import com.bit128.music.updates.changelog.ChangelogScreen
+import com.bit128.music.updates.commitscreen.CommitScreen
+import com.bit128.music.updates.updater.UpdateScreen
 import com.bit128.music.ui.screens.ambient.AmbientModeScreen
 import com.bit128.music.ui.screens.artist.ArtistAlbumsScreen
 import com.bit128.music.ui.screens.artist.ArtistItemsScreen

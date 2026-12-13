@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bit128.music.LocalPlayerAwareWindowInsets
 import com.bit128.music.R
-import com.bit128.music.echomusic.updater.getUpdateAvailableState
+import com.bit128.music.updates.updater.getUpdateAvailableState
 import com.bit128.music.ui.component.IconButton
 import com.bit128.music.ui.component.Material3SettingsGroup
 import com.bit128.music.ui.component.Material3SettingsItem
@@ -58,7 +58,7 @@ fun SettingsScreen(
   val isAndroid12OrLater = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
   val isUpdateAvailable =
     getUpdateAvailableState(context) &&
-      com.bit128.music.echomusic.updater.getAutoUpdateCheckSetting(context)
+      com.bit128.music.updates.updater.getAutoUpdateCheckSetting(context)
 
   var searchQuery by rememberSaveable { mutableStateOf("") }
   val searchLower = searchQuery.lowercase()

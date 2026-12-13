@@ -331,7 +331,7 @@ dependencies {
   implementation(project(":shazamkit"))
   implementation(project(":artistvideo"))
   implementation(project(":applecanvas"))
-  implementation(project(":echomusiccanvas"))
+  implementation(project(":lifecanvas"))
   implementation(project(":paxsenixlyrics"))
   implementation(project(":unison"))
 
