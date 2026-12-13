@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.youlyplus"
+  namespace = "com.bit128.youlyplus"
   compileSdk = 36
 
   defaultConfig { minSdk = 26 }

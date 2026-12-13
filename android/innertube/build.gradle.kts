@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.innertube"
+  namespace = "com.bit128.innertube"
   compileSdk = 36
 
   defaultConfig { minSdk = 26 }

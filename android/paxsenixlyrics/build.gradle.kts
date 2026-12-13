@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.paxsenix"
+  namespace = "com.bit128.paxsenix"
   compileSdk = 36
 
   defaultConfig { minSdk = 26 }

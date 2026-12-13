@@ -1,0 +1,13 @@
+package com.bit128.music.eq.data
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+enum class FilterType {
+
+  PK,
+  LSC,
+  HSC,
+  LPQ,
+  HPQ
+}

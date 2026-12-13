@@ -1,6 +1,6 @@
-# 128bit Music
+# 128bitLife Music
 
-<img src="assets/logo.png" alt="128bit Music logo: a pixel-art cassette player" width="240">
+<img src="assets/logo.png" alt="128bitLife Music logo: a pixel-art cassette player" width="240">
 
 Your listening, gamified. Spotify + Apple Music stats, streaks, playlist
 quests, and discovery — with XP flowing into 128bitlife.
@@ -12,14 +12,14 @@ Part of the 128bit family.
 
 ## The Android app (`android/`)
 
-`android/` is **128bit Music for Android**, a pixel-art version of our friends' app
+`android/` is **128bitLife Music for Android**, a pixel-art version of our friends' app
 [Echo Music](https://github.com/EchoMusicApp/Echo-Music). It keeps YouTube Music sign-in,
 streaming, downloads, playlists and lyrics, and real cover art, and adds 128bit palettes,
 pixel corners, pixel fonts, a block seek bar and a pixelated player background. Echo's code
 is GPL-3.0, so `android/` is GPL-3.0 too.
 
 - What changed and how to build: [`android/128BIT.md`](android/128BIT.md)
-- Get the APK: **Actions** tab → latest "Build 128bit Music APK" run → download the artifact
+- Get the APK: **Actions** tab → latest "Build 128bitLife Music APK" run → download the artifact
 - Original plan and mockup: [`PIXELFY.md`](PIXELFY.md), [`mockups/echo-128bit.html`](mockups/echo-128bit.html)
 
 ## Provider API status (researched 2026-10-04)
@@ -60,7 +60,7 @@ Rules:
 ## Start-here brief for Claude
 
 ```
-We're building 128bit Music — gamified listening companion (Spotify first,
+We're building 128bitLife Music — gamified listening companion (Spotify first,
 Apple Music second), part of the 128bit family. Read this README first.
 
 Build order:

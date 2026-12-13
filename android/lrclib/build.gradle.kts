@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.lrclib"
+  namespace = "com.bit128.lrclib"
   compileSdk = 36
 
   defaultConfig { minSdk = 26 }

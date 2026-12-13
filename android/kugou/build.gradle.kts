@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.kugou"
+  namespace = "com.bit128.kugou"
   compileSdk = 36
 
   defaultConfig { minSdk = 26 }

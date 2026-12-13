@@ -25,8 +25,9 @@ if (hasGoogleServicesConfig) {
 }
 
 android {
-  namespace = "echo.music.iad1tya"
-  compileSdk = 37
+  namespace = "com.bit128.music"
+  // Google republished API 37 as "37.0"; name it explicitly so the SDK package is found.
+  compileSdk { version = release(37) { minorApiLevel = 0 } }
   ndkVersion = "27.0.12077973"
 
   defaultConfig {

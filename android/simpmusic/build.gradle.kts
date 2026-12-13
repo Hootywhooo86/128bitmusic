@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.simpmusic"
+  namespace = "com.bit128.simpmusic"
   compileSdk = 36
 
   defaultConfig { minSdk = 26 }

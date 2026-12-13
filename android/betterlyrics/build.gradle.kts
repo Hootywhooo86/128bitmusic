@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.betterlyrics"
+  namespace = "com.bit128.betterlyrics"
   compileSdk = 36
 
   defaultConfig { minSdk = 26 }

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.shazamkit"
+  namespace = "com.bit128.shazamkit"
   compileSdk = 36
 
   defaultConfig { minSdk = 26 }
