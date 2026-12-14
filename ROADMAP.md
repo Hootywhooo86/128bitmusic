@@ -11,6 +11,18 @@ Ideas to make PixMix stand out. ✅ = built, ⭐ = recommended next.
 - ✅ 128bitLife link (game stats for other 128bit apps)
 - ✅ 11 palettes, pixel icons, pixel fonts, block seek bar, pixel player HUD
 
+## More standouts (added Dec 2026)
+- ⭐ **Artist Dex**: a collectible card per artist with rarity (Common → Legendary) from your plays; complete sets by genre.
+- ⭐ **Cartridge library**: downloaded playlists and albums as game cartridges on a shelf; "insert" one to play.
+- ⭐ **Listening heatmap**: a pixel-block calendar of how much you listened each day, on the Save File.
+- **Day and night scenes**: the home background is a pixel scene that follows the time of day.
+- **Focus Dungeon**: a focus timer with music; each completed session clears a floor and earns XP.
+- **On This Day**: "one year ago you were listening to…", one tap to replay.
+- **Arcade cabinet mode**: sideways while charging = bedside arcade screen with cassette, visualizer and clock.
+- **QR mixtapes**: share a playlist as a pixel QR code; no server needed.
+- **Daily spin**: a free daily reward wheel for cosmetics (never money).
+- **Car mode**: big arcade-style buttons for driving.
+
 ## Mini-games (the biggest "nobody else has this")
 - ⭐ **Guess the Song**: 5-second intros from your own library, pick the right title. Daily round, XP for streaks of correct guesses.
 - ⭐ **Lyric Rush**: a rhythm game on synced lyrics. Tap as each line hits for combo XP.
