@@ -404,6 +404,17 @@ fun SettingsScreen(
       val systemGroup = itemsList.drop(9) // Update, Links, About
 
       // 128bit: game + support settings, at the top.
+      val settingsContext = androidx.compose.ui.platform.LocalContext.current
+      var autoDownload by
+        androidx.compose.runtime.remember {
+          androidx.compose.runtime.mutableStateOf(
+            com.bit128.music.updates.updater.UpdateCheckWorker.getAutoDownloadSetting(settingsContext)
+          )
+        }
+      val onAutoDownloadChange: (Boolean) -> Unit = {
+        autoDownload = it
+        com.bit128.music.updates.updater.UpdateCheckWorker.saveAutoDownloadSetting(settingsContext, it)
+      }
       val (lifeLink, onLifeLinkChange) =
         com.bit128.music.utils.rememberPreference(com.bit128.music.lifelink.LifeLink.EnabledKey, true)
       val (cassetteDeck, onCassetteDeckChange) =
@@ -457,6 +468,15 @@ fun SettingsScreen(
                 androidx.compose.material3.Switch(checked = lifeLink, onCheckedChange = onLifeLinkChange)
               },
               onClick = { onLifeLinkChange(!lifeLink) }
+            ),
+            Material3SettingsItem(
+              icon = painterResource(R.drawable.download),
+              title = { Text("Auto-download updates") },
+              description = { Text("New PixMix versions download on Wi-Fi; tap the notification to install") },
+              trailingContent = {
+                androidx.compose.material3.Switch(checked = autoDownload, onCheckedChange = onAutoDownloadChange)
+              },
+              onClick = { onAutoDownloadChange(!autoDownload) }
             ),
             Material3SettingsItem(
               icon = painterResource(R.drawable.coffee),

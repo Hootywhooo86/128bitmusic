@@ -536,6 +536,9 @@ class MainActivity : ComponentActivity() {
     LaunchedEffect(Unit) {
       val prefs = context.dataStore.data.first()
 
+      // PixMix: keep checking GitHub in the background (every 6 hours) for new releases.
+      com.bit128.music.updates.updater.UpdateCheckWorker.schedule(context)
+
       if (getAutoUpdateCheckSetting(context)) {
 
         delay(2000L)
@@ -605,7 +608,7 @@ class MainActivity : ComponentActivity() {
 
             val notification =
               androidx.core.app.NotificationCompat.Builder(context, channelId)
-                .setSmallIcon(R.drawable.echomusicnotification) // Use correct transparent echo icon
+                .setSmallIcon(R.drawable.ic_stat_pixmix)
                 .setContentTitle("Happy Birthday Aditya!")
                 .setContentText("Today is the developer's birthday!")
                 .setLargeIcon(bitmap)

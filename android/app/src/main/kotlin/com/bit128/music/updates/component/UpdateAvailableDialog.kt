@@ -196,9 +196,20 @@ fun UpdateAvailableDialog(
           Button(
             onClick = {
               onDismiss()
-              val intent =
-                Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://echomusic.fun"))
-              context.startActivity(intent)
+              // PixMix: download the APK in the background; a notification offers to install it.
+              com.bit128.music.updates.updater.enqueueUpdateDownload(
+                context,
+                com.bit128.music.updates.updater.releaseApkUrl(version),
+                version,
+                "",
+                unmeteredOnly = false
+              )
+              android.widget.Toast.makeText(
+                  context,
+                  "Downloading PixMix $version… you'll get a notification to install it.",
+                  android.widget.Toast.LENGTH_LONG
+                )
+                .show()
             },
             shape = actionShape,
           ) {

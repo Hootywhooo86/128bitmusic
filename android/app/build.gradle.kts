@@ -42,9 +42,14 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables.useSupportLibrary = true
 
-    // LastFM API keys from GitHub Secrets
-    val lastFmKey = "266d77b5790e413ada7e41ef100d017a"
-    val lastFmSecret = "41d3ae3b039ddac06c37fb30055bf93b"
+    // Last.fm API keys: set LASTFM_API_KEY / LASTFM_SECRET (GitHub secrets or local.properties) to
+    // use PixMix's own Last.fm app. The fallback is Echo Music's public key.
+    val lastFmKey =
+      System.getenv("LASTFM_API_KEY")?.takeIf { it.isNotBlank() }
+        ?: localProperties.getProperty("LASTFM_API_KEY") ?: "266d77b5790e413ada7e41ef100d017a"
+    val lastFmSecret =
+      System.getenv("LASTFM_SECRET")?.takeIf { it.isNotBlank() }
+        ?: localProperties.getProperty("LASTFM_SECRET") ?: "41d3ae3b039ddac06c37fb30055bf93b"
 
     buildConfigField("String", "LASTFM_API_KEY", "\"$lastFmKey\"")
     buildConfigField("String", "LASTFM_SECRET", "\"$lastFmSecret\"")
@@ -73,8 +78,12 @@ android {
     val isNightly = project.hasProperty("nightly") && project.property("nightly") == "true"
     buildConfigField("Boolean", "IS_NIGHTLY", isNightly.toString())
 
-    val discordApplicationId = "1518210534070292541"
-    val discordApplicationIdLong = 1518210534070292541L
+    // Discord "now playing" app: set DISCORD_APPLICATION_ID to PixMix's own Discord app so the status
+    // shows PixMix's name and icon. The fallback is Echo Music's app.
+    val discordApplicationId =
+      System.getenv("DISCORD_APPLICATION_ID")?.takeIf { it.isNotBlank() }
+        ?: localProperties.getProperty("DISCORD_APPLICATION_ID") ?: "1518210534070292541"
+    val discordApplicationIdLong = discordApplicationId.toLong()
     val discordRedirectScheme = "discord-$discordApplicationId"
 
     buildConfigField("String", "DISCORD_APPLICATION_ID", "\"$discordApplicationId\"")

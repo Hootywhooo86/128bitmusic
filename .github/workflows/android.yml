@@ -24,6 +24,8 @@ jobs:
         working-directory: android
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history + tags, for the "what's new" release notes
 
       - uses: actions/setup-java@v4
         with:
@@ -81,6 +83,9 @@ jobs:
       - name: Build release APK
         if: steps.key.outputs.signed == 'true'
         env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+          DISCORD_APPLICATION_ID: ${{ secrets.DISCORD_APPLICATION_ID }}
           STORE_PASSWORD: 128bitmusic
           KEY_ALIAS: 128bit
           KEY_PASSWORD: 128bitmusic
@@ -105,10 +110,20 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           apk="pixmixmusic${VER}.apk"
+          # What's new: commit titles since the previous vNNN release (shown in the in-app update dialog).
+          prev=$(git tag -l 'v[0-9][0-9][0-9]*' --sort=-v:refname | head -1)
+          range=${prev:+$prev..}HEAD
+          {
+            echo "## What's new in PixMix $VER"
+            echo
+            git log --no-merges --pretty='- %s' $range -- android | head -30
+            echo
+            echo "Download $apk and tap it to install, or update from inside the app."
+          } > notes.md
           gh release create "$VER" "$apk" \
             --target "$GITHUB_SHA" \
             --title "PixMix Music $VER" \
-            --notes "PixMix Music $VER, built from ${GITHUB_SHA::7}. Download $apk and tap it to install or update." \
+            --notes-file notes.md \
             --latest
           cp "$apk" pixmix-music.apk
           cp "$apk" 128bitlife-music.apk # older fixed links, kept working
