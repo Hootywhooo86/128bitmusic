@@ -877,7 +877,7 @@ class MainActivity : ComponentActivity() {
 
         val isLandscape = configuration.containerDpSize.width > configuration.containerDpSize.height
 
-        val showRail = isLandscape && !inSearchScreen && currentRoute != "ambient_mode"
+        val showRail = isLandscape && !inSearchScreen && currentRoute != "ambient_mode" && currentRoute != "car_mode"
 
         val navPadding =
           if (shouldShowNavigationBar && !showRail) {
@@ -1402,6 +1402,7 @@ class MainActivity : ComponentActivity() {
                   currentRoute != "update" &&
                   currentRoute != "listen_together/chat" &&
                   currentRoute != "ambient_mode" &&
+                  currentRoute != "car_mode" &&
                   currentRoute != "uptime" &&
                   currentRoute?.startsWith("settings") != true
               ) {
@@ -1528,6 +1529,7 @@ class MainActivity : ComponentActivity() {
                   currentRoute != "update" &&
                     currentRoute != "listen_together/chat" &&
                     currentRoute != "ambient_mode" &&
+                  currentRoute != "car_mode" &&
                     currentRoute != "uptime" &&
                     currentRoute?.startsWith("settings") != true
                 ) {

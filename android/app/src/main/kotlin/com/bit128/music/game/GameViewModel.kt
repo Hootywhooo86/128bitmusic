@@ -27,9 +27,11 @@ constructor(
   @ApplicationContext context: Context,
 ) : ViewModel() {
   val state: StateFlow<GameState?> =
-    combine(database.events(), context.dataStore.data.map { it[QuestsEnabledKey] ?: true }.distinctUntilChanged()) {
-        events,
-        questsEnabled ->
+    combine(
+        database.events(),
+        context.dataStore.data.map { it[QuestsEnabledKey] ?: true }.distinctUntilChanged(),
+        FocusDungeon.stats(context),
+      ) { events, questsEnabled, focus ->
         computeGameState(
           events.map { e ->
             Play(
@@ -39,10 +41,12 @@ constructor(
               songTitle = e.song.song.title,
               artistIds = e.song.artists.map { it.id },
               artistNames = e.song.artists.map { it.name },
+              artistThumbs = e.song.artists.map { it.thumbnailUrl },
             )
           },
           LocalDate.now(),
           questsEnabled,
+          focus,
         )
       }
       .flowOn(Dispatchers.Default)

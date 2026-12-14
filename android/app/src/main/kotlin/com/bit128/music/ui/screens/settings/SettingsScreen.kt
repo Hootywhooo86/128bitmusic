@@ -432,6 +432,24 @@ fun SettingsScreen(
               onClick = { navController.navigate("save_file") }
             ),
             Material3SettingsItem(
+              icon = painterResource(R.drawable.person),
+              title = { Text("Artist Dex") },
+              description = { Text("Every artist you play, as collectible cards") },
+              onClick = { navController.navigate("artist_dex") }
+            ),
+            Material3SettingsItem(
+              icon = painterResource(R.drawable.timer),
+              title = { Text("Focus Dungeon") },
+              description = { Text("Focus timer with music. Clear floors for XP") },
+              onClick = { navController.navigate("focus_dungeon") }
+            ),
+            Material3SettingsItem(
+              icon = painterResource(R.drawable.playlist_play),
+              title = { Text("Car mode") },
+              description = { Text("Huge buttons for driving. Screen stays on") },
+              onClick = { navController.navigate("car_mode") }
+            ),
+            Material3SettingsItem(
               icon = painterResource(R.drawable.star),
               title = { Text("Quests") },
               description = {

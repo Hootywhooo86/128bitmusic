@@ -567,6 +567,23 @@ fun PlayerMenu(
 
             add(
               Material3MenuItemData(
+                title = { Text(text = "Car Mode") },
+                icon = {
+                  Icon(
+                    painter = painterResource(R.drawable.playlist_play),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp)
+                  )
+                },
+                onClick = {
+                  navController.navigate("car_mode")
+                  playerBottomSheetState.collapseSoft()
+                  onDismiss()
+                }
+              )
+            )
+            add(
+              Material3MenuItemData(
                 title = { Text(text = "Ambient Mode") },
                 icon = {
                   Icon(

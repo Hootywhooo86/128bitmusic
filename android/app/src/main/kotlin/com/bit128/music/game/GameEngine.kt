@@ -21,6 +21,8 @@ data class Play(
   val songTitle: String,
   val artistIds: List<String>,
   val artistNames: List<String>,
+  /** Artist pictures, same order as [artistIds]. Only the Artist Dex uses these. */
+  val artistThumbs: List<String?> = emptyList(),
 )
 
 object GameRules {
@@ -76,6 +78,11 @@ data class GameState(
   val bossesDefeated: Int,
   val quests: List<Quest>,
   val topTracks: List<TopTrack>,
+  /** Minutes listened per day, for the heatmap. */
+  val dayMinutes: Map<LocalDate, Long> = emptyMap(),
+  /** Every artist ever played, as collectible cards. */
+  val dex: List<DexCard> = emptyList(),
+  val focus: FocusStats = FocusStats(),
 ) {
   val levelProgress: Float
     get() = if (xpToNext <= 0) 0f else xpIntoLevel.toFloat() / xpToNext
@@ -132,6 +139,7 @@ fun computeGameState(
   plays: List<Play>,
   today: LocalDate,
   questsEnabled: Boolean = true,
+  focus: FocusStats = FocusStats(),
 ): GameState {
   val sorted = plays.sortedBy { it.at }
 
@@ -225,6 +233,9 @@ fun computeGameState(
     }
   }
 
+  // Focus Dungeon floors pay out whatever they paid when cleared.
+  xp += focus.xp
+
   // Level from cumulative XP.
   var level = 1
   var remaining = xp
@@ -247,6 +258,7 @@ fun computeGameState(
     sorted.filter { it.at.hour in fromHour until toHour }.sumOf { it.playTimeMs } / 60_000
   val artistPlays = sorted.flatMap { it.artistIds }.groupingBy { it }.eachCount()
   val maxDayMinutes = dayMinutes.values.maxOrNull() ?: 0
+  val dex = buildArtistDex(sorted)
   val badges =
     listOf(
       Badge("first", "FIRST PRESS", "Play your first song", sorted.isNotEmpty()),
@@ -263,6 +275,9 @@ fun computeGameState(
       Badge("lv50", "LEVEL 50", "Reach level 50", level >= 50),
       Badge("lv100", "LEVEL 100", "Reach level 100. Levels keep going after this.", level >= 100),
       Badge("boss", "BOSS SLAYER", "Defeat 7 daily bosses", bossesDefeated >= 7),
+      Badge("legend", "LEGENDARY PULL", "Get a LEGENDARY card in the Artist Dex", dex.any { it.rarity == Rarity.LEGENDARY }),
+      Badge("dex50", "COLLECTOR", "Fill 50 cards in the Artist Dex", dex.size >= 50),
+      Badge("dungeon", "DUNGEON CRAWLER", "Clear 10 Focus Dungeon floors", focus.floorsCleared >= 10),
     )
 
   // Class: what kind of listener you are, from your habits.
@@ -297,5 +312,8 @@ fun computeGameState(
     bossesDefeated = bossesDefeated,
     quests = currentQuests,
     topTracks = topTracks,
+    dayMinutes = dayMinutes,
+    dex = dex,
+    focus = focus,
   )
 }

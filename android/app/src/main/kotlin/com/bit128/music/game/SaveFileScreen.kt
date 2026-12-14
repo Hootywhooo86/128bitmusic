@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,10 +41,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
@@ -54,6 +58,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bit128.music.R
 import com.bit128.music.ui.theme.PixelCornerShape
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.temporal.TemporalAdjusters
 import kotlin.math.floor
 
 /** 128bit "Save File": level, class, streak, quests, badges and top tracks. */
@@ -82,7 +89,9 @@ fun SaveFileScreen(navController: NavController, viewModel: GameViewModel = hilt
     ) {
       item { Hero(s) }
       s.boss?.let { boss -> item { BossPanel(boss, s.bossesDefeated) } }
+      item { ArcadePanel(s, navController) }
       item { StreakPanel(s) }
+      item { HeatmapPanel(s) }
       val weekly = s.quests.filter { it.weekly }
       val lines = s.quests.filter { !it.weekly }
       if (weekly.isNotEmpty()) item { QuestsPanel("WEEKLY QUESTS", weekly, "New weekly quests every Monday.") }
@@ -97,7 +106,7 @@ fun SaveFileScreen(navController: NavController, viewModel: GameViewModel = hilt
 }
 
 @Composable
-private fun Panel(title: String, content: @Composable () -> Unit) {
+internal fun Panel(title: String, content: @Composable () -> Unit) {
   val shape = PixelCornerShape(8.dp)
   Column(
     Modifier.fillMaxWidth()
@@ -344,5 +353,94 @@ private fun InventoryPanel(s: GameState) {
         Text("${t.plays} plays", style = MaterialTheme.typography.labelMedium)
       }
     }
+  }
+}
+
+@Composable
+private fun ArcadePanel(s: GameState, navController: NavController) {
+  Panel("ARCADE") {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      ArcadeButton(
+        title = "ARTIST DEX",
+        subtitle = "${s.dex.size} cards",
+        modifier = Modifier.weight(1f),
+        onClick = { navController.navigate("artist_dex") },
+      )
+      ArcadeButton(
+        title = "FOCUS DUNGEON",
+        subtitle = "Floor ${s.focus.floorsCleared + 1}",
+        modifier = Modifier.weight(1f),
+        onClick = { navController.navigate("focus_dungeon") },
+      )
+    }
+  }
+}
+
+@Composable
+private fun ArcadeButton(title: String, subtitle: String, modifier: Modifier, onClick: () -> Unit) {
+  val shape = PixelCornerShape(6.dp)
+  Column(
+    modifier
+      .clip(shape)
+      .background(MaterialTheme.colorScheme.primaryContainer)
+      .border(2.dp, MaterialTheme.colorScheme.primary, shape)
+      .clickable(onClick = onClick)
+      .padding(12.dp),
+    verticalArrangement = Arrangement.spacedBy(4.dp)
+  ) {
+    Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer, maxLines = 1)
+    Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+  }
+}
+
+/** Weeks shown in the heatmap. 18 columns fit a phone screen with room to spare. */
+private const val HEAT_WEEKS = 18
+
+@Composable
+private fun HeatmapPanel(s: GameState) {
+  val today = remember { LocalDate.now() }
+  val start = remember(today) {
+    today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).minusWeeks((HEAT_WEEKS - 1).toLong())
+  }
+  val shown = s.dayMinutes.filterKeys { !it.isBefore(start) && !it.isAfter(today) }
+  val activeDays = shown.count { it.value > 0 }
+  val bestDay = shown.values.maxOrNull() ?: 0
+  val on = MaterialTheme.colorScheme.primary
+  val off = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
+  val todayRing = MaterialTheme.colorScheme.secondary
+  val shades = listOf(off, on.copy(alpha = 0.3f), on.copy(alpha = 0.55f), on.copy(alpha = 0.8f), on)
+
+  Panel("HEATMAP · LAST $HEAT_WEEKS WEEKS") {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+      Column(verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier.height(130.dp)) {
+        listOf("M", "", "W", "", "F", "", "S").forEach {
+          Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+        }
+      }
+      Canvas(Modifier.weight(1f).height(130.dp)) {
+        val gap = 2.dp.toPx()
+        val cell = minOf((size.width - gap * (HEAT_WEEKS - 1)) / HEAT_WEEKS, (size.height - gap * 6) / 7)
+        for (w in 0 until HEAT_WEEKS) {
+          for (d in 0 until 7) {
+            val date = start.plusDays((w * 7 + d).toLong())
+            if (date.isAfter(today)) continue
+            val tl = Offset(w * (cell + gap), d * (cell + gap))
+            drawRect(shades[heatLevel(s.dayMinutes[date] ?: 0)], topLeft = tl, size = Size(cell, cell))
+            if (date == today) {
+              drawRect(todayRing, topLeft = tl, size = Size(cell, cell), style = Stroke(gap))
+            }
+          }
+        }
+      }
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+      Text("LESS", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+      shades.forEach { c -> Box(Modifier.size(10.dp).background(c)) }
+      Text("MORE", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+    }
+    Text(
+      "$activeDays days listened · best day $bestDay min",
+      style = MaterialTheme.typography.bodySmall
+    )
   }
 }

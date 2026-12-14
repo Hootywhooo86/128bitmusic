@@ -68,6 +68,7 @@ fun LibraryScreen(navController: NavController) {
         ChipsRow(
           chips =
             listOf(
+              LibraryFilter.CARTRIDGES to "Cartridges",
               LibraryFilter.PLAYLISTS to stringResource(R.string.filter_playlists),
               LibraryFilter.SONGS to stringResource(R.string.filter_songs),
               LibraryFilter.ALBUMS to stringResource(R.string.filter_albums),
@@ -114,6 +115,7 @@ fun LibraryScreen(navController: NavController) {
     ) {
       when (filterType) {
         LibraryFilter.LIBRARY -> LibraryMixScreen(navController, filterContent)
+        LibraryFilter.CARTRIDGES -> LibraryCartridgesScreen(navController, filterContent)
         LibraryFilter.PLAYLISTS -> LibraryPlaylistsScreen(navController, filterContent)
         LibraryFilter.SONGS ->
           LibrarySongsScreen(navController, { filterType = LibraryFilter.LIBRARY })

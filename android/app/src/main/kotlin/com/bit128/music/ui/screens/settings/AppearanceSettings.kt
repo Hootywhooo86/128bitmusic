@@ -599,6 +599,7 @@ fun AppearanceSettings(
           LibraryFilter.PLAYLISTS -> stringResource(R.string.playlists)
           LibraryFilter.LIBRARY -> stringResource(R.string.filter_library)
           LibraryFilter.LOCAL -> stringResource(R.string.filter_local)
+          LibraryFilter.CARTRIDGES -> "Cartridges"
         }
       }
     )
@@ -1766,6 +1767,8 @@ fun AppearanceSettings(
                   LibraryFilter.PLAYLISTS -> stringResource(R.string.playlists)
                   LibraryFilter.LIBRARY -> stringResource(R.string.filter_library)
                   LibraryFilter.LOCAL -> stringResource(R.string.filter_local)
+                  LibraryFilter.CARTRIDGES -> "Cartridges"
+          LibraryFilter.CARTRIDGES -> "Cartridges"
                 }
               )
             },

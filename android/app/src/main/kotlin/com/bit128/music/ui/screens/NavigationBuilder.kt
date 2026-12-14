@@ -110,6 +110,12 @@ fun NavGraphBuilder.navigationBuilder(
 
   composable("save_file") { com.bit128.music.game.SaveFileScreen(navController) }
 
+  composable("artist_dex") { com.bit128.music.game.ArtistDexScreen(navController) }
+
+  composable("focus_dungeon") { com.bit128.music.game.FocusDungeonScreen(navController) }
+
+  composable("car_mode") { CarModeScreen(navController) }
+
   composable("mood_and_genres") { MoodAndGenresScreen(navController, scrollBehavior) }
 
   composable("account") { AccountScreen(navController, scrollBehavior) }
