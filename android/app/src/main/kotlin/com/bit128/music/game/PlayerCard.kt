@@ -48,6 +48,7 @@ fun PlayerCard(onClick: () -> Unit, modifier: Modifier = Modifier, viewModel: Ga
     verticalArrangement = Arrangement.spacedBy(8.dp)
   ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      PixelAvatar(level = s.level, className = s.className, size = 36.dp)
       Text("LV ${s.level}", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
       Text(
         s.className,
@@ -76,7 +77,16 @@ fun PlayerCard(onClick: () -> Unit, modifier: Modifier = Modifier, viewModel: Ga
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant
       )
-      nextQuest?.let { q ->
+      val boss = s.boss?.takeIf { !it.defeated }
+      if (boss != null) {
+        Text(
+          "  ·  BOSS: ${boss.kind.title} HP ${boss.hp - boss.damage}/${boss.hp}",
+          style = MaterialTheme.typography.labelMedium,
+          color = MaterialTheme.colorScheme.error,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      } else nextQuest?.let { q ->
         Text(
           "  ·  NEXT: ${q.title} ${q.progress}/${q.goal}",
           style = MaterialTheme.typography.labelMedium,

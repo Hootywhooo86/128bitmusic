@@ -679,7 +679,19 @@ private fun ThumbnailItem(
             item.mediaMetadata.artworkUri?.toString()
           }
 
-        ThumbnailImage(artworkUri = artworkUriToUse?.resize(1200, 1200), cropArtwork = cropAlbumArt)
+        val cassetteDeck by
+          com.bit128.music.utils.rememberPreference(CassetteDeckKey, defaultValue = true)
+        if (cassetteDeck && !rotatingThumbnail) {
+          // PixMix: the artwork is shown as a cassette tape with the cover on its label.
+          PlayerCassette(
+            artworkUri = artworkUriToUse?.resize(600, 600),
+            title = item.mediaMetadata.title?.toString().orEmpty(),
+            artist = item.mediaMetadata.artist?.toString().orEmpty(),
+            isCurrent = item.mediaId == currentMediaId
+          )
+        } else {
+          ThumbnailImage(artworkUri = artworkUriToUse?.resize(1200, 1200), cropArtwork = cropAlbumArt)
+        }
       }
 
       if (

@@ -404,6 +404,10 @@ fun SettingsScreen(
       val systemGroup = itemsList.drop(9) // Update, Links, About
 
       // 128bit: game + support settings, at the top.
+      val (lifeLink, onLifeLinkChange) =
+        com.bit128.music.utils.rememberPreference(com.bit128.music.lifelink.LifeLink.EnabledKey, true)
+      val (cassetteDeck, onCassetteDeckChange) =
+        com.bit128.music.utils.rememberPreference(com.bit128.music.ui.player.CassetteDeckKey, true)
       val (questsEnabled, onQuestsEnabledChange) =
         com.bit128.music.utils.rememberPreference(com.bit128.music.game.QuestsEnabledKey, true)
       Material3SettingsGroup(
@@ -432,6 +436,27 @@ fun SettingsScreen(
                 )
               },
               onClick = { onQuestsEnabledChange(!questsEnabled) }
+            ),
+            Material3SettingsItem(
+              icon = painterResource(R.drawable.play),
+              title = { Text("Cassette deck player") },
+              description = { Text("Show the player artwork as a spinning PixMix tape") },
+              trailingContent = {
+                androidx.compose.material3.Switch(
+                  checked = cassetteDeck,
+                  onCheckedChange = onCassetteDeckChange
+                )
+              },
+              onClick = { onCassetteDeckChange(!cassetteDeck) }
+            ),
+            Material3SettingsItem(
+              icon = painterResource(R.drawable.share),
+              title = { Text("Share stats with 128bitLife") },
+              description = { Text("Level, XP, streak and badges for other 128bit apps. No song names.") },
+              trailingContent = {
+                androidx.compose.material3.Switch(checked = lifeLink, onCheckedChange = onLifeLinkChange)
+              },
+              onClick = { onLifeLinkChange(!lifeLink) }
             ),
             Material3SettingsItem(
               icon = painterResource(R.drawable.coffee),

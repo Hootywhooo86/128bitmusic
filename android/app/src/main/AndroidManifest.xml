@@ -49,6 +49,12 @@
     </queries>
 
 
+    <!-- 128bitLife link: lets other 128bit apps read PixMix game stats (no listening history). -->
+    <permission
+        android:name="com.bit128.permission.READ_LIFE_STATS"
+        android:label="Read 128bit game stats"
+        android:protectionLevel="normal" />
+
     <application
         android:name=".App"
         android:allowBackup="true"
@@ -693,6 +699,11 @@
             </intent-filter>
         </service>
 
+        <provider
+            android:name="com.bit128.music.lifelink.LifeLinkProvider"
+            android:authorities="${applicationId}.lifelink"
+            android:exported="true"
+            android:readPermission="com.bit128.permission.READ_LIFE_STATS" />
     </application>
 
 </manifest>

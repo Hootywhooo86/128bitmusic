@@ -81,6 +81,7 @@ fun SaveFileScreen(navController: NavController, viewModel: GameViewModel = hilt
       verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
       item { Hero(s) }
+      s.boss?.let { boss -> item { BossPanel(boss, s.bossesDefeated) } }
       item { StreakPanel(s) }
       val weekly = s.quests.filter { it.weekly }
       val lines = s.quests.filter { !it.weekly }
@@ -133,21 +134,63 @@ fun PixelBlocks(fraction: Float, color: Color, height: Dp = 12.dp, cells: Int = 
 private fun Hero(s: GameState) {
   Panel("PLAYER") {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-      Image(
-        painter = painterResource(R.drawable.ic_128bit_logo),
-        contentDescription = null,
-        modifier = Modifier.size(84.dp).clip(PixelCornerShape(8.dp)).background(Color(0xFF0B0B16))
+      PixelAvatar(
+        level = s.level,
+        className = s.className,
+        size = 84.dp,
+        modifier = Modifier.clip(PixelCornerShape(8.dp)).background(Color(0xFF0B0B16)).padding(4.dp)
       )
       Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("LV ${s.level}", style = MaterialTheme.typography.headlineLarge)
         Text(s.className, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         Text("%,d XP total".format(s.totalXp), style = MaterialTheme.typography.bodySmall)
+        AVATAR_UNLOCKS.firstOrNull { it.first > s.level }?.let { (lvl, gear) ->
+          Text(
+            "Next gear: $gear at LV $lvl",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.secondary
+          )
+        }
       }
     }
     PixelBlocks(s.levelProgress, MaterialTheme.colorScheme.secondary, height = 14.dp)
     Text(
       "%,d / %,d XP to LV %d".format(s.xpIntoLevel, s.xpToNext, s.level + 1),
       style = MaterialTheme.typography.labelMedium
+    )
+  }
+}
+
+@Composable
+private fun BossPanel(boss: Boss, defeatedTotal: Int) {
+  Panel("BOSS OF THE DAY") {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+      BossSprite(
+        kind = boss.kind,
+        defeated = boss.defeated,
+        size = 72.dp,
+        modifier = Modifier.clip(PixelCornerShape(8.dp)).background(Color(0xFF0B0B16)).padding(4.dp)
+      )
+      Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(boss.kind.title, style = MaterialTheme.typography.headlineSmall)
+        Text(boss.kind.task, style = MaterialTheme.typography.bodyMedium)
+        Text(
+          if (boss.defeated) "DEFEATED! +${boss.rewardXp} XP" else "Defeat it for +${boss.rewardXp} XP",
+          style = MaterialTheme.typography.labelMedium,
+          color = if (boss.defeated) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+        )
+      }
+    }
+    Text(
+      "HP ${boss.hp - boss.damage}/${boss.hp}",
+      style = MaterialTheme.typography.labelMedium,
+      color = MaterialTheme.colorScheme.error
+    )
+    // HP bar drains as you deal damage.
+    PixelBlocks(1f - boss.damage.toFloat() / boss.hp, MaterialTheme.colorScheme.error, height = 12.dp)
+    Text(
+      "A new boss every day. Bosses defeated: $defeatedTotal",
+      style = MaterialTheme.typography.bodySmall
     )
   }
 }

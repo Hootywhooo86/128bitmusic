@@ -1077,6 +1077,17 @@ class MainActivity : ComponentActivity() {
         var showSettingDialoge by remember { mutableStateOf(false) }
 
 
+        // 128bitLife link: publish game stats for other 128bit apps whenever they change.
+        val lifeLinkEnabled by
+          rememberPreference(com.bit128.music.lifelink.LifeLink.EnabledKey, defaultValue = true)
+        LaunchedEffect(gameState, lifeLinkEnabled) {
+          val state = gameState ?: return@LaunchedEffect
+          withContext(Dispatchers.IO) {
+            if (lifeLinkEnabled) com.bit128.music.lifelink.LifeLink.publish(context, state)
+            else com.bit128.music.lifelink.LifeLink.clear(context)
+          }
+        }
+
         // 128bit: tell the player once each time they reach a new level.
         LaunchedEffect(gameState?.level) {
           val level = gameState?.level ?: return@LaunchedEffect
