@@ -114,7 +114,7 @@ fun AppIconSettingsScreen(
         AppIconOption(
           AppIconType.DEFAULT,
           "128bit Cassette",
-          "The 128bitLife Music cassette player",
+          "The PixMix Music cassette player",
           R.mipmap.ic_launcher
         ),
       )

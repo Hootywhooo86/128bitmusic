@@ -343,7 +343,7 @@ fun UpdateScreen(navController: NavHostController) {
                     } else {
                       val urlToDownload =
                         currentStatus.apkUrl
-                          ?: "https://github.com/Hootywhooo86/128bitmusic/releases/download/${currentStatus.version}/128bitmusic${currentStatus.version}.apk"
+                          ?: "https://github.com/Hootywhooo86/128bitmusic/releases/download/${currentStatus.version}/pixmixmusic${currentStatus.version}.apk"
 
                       val constraints =
                         Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()

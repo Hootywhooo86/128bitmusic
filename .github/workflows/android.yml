@@ -1,4 +1,4 @@
-name: Build 128bitLife Music APK
+name: Build PixMix Music APK
 
 on:
   push:
@@ -86,7 +86,7 @@ jobs:
           KEY_PASSWORD: 128bitmusic
         run: |
           ./gradlew --no-daemon :app:assembleUniversalFossRelease -x lint
-          cp app/build/outputs/apk/universalFoss/release/*.apk "$GITHUB_WORKSPACE/128bitlifemusic${{ steps.ver.outputs.name }}.apk"
+          cp app/build/outputs/apk/universalFoss/release/*.apk "$GITHUB_WORKSPACE/pixmixmusic${{ steps.ver.outputs.name }}.apk"
 
       - name: Build debug APK
         if: steps.key.outputs.signed != 'true'
@@ -96,7 +96,7 @@ jobs:
 
       # Each build is its own release (tag vNNN) holding 128bitmusicvNNN.apk. The "app-latest"
       # release is refreshed too, so this fixed link always gets the newest build:
-      # https://github.com/<owner>/<repo>/releases/download/app-latest/128bitlife-music.apk
+      # https://github.com/<owner>/<repo>/releases/download/app-latest/pixmix-music.apk
       - name: Publish release
         if: steps.key.outputs.signed == 'true'
         env:
@@ -104,19 +104,20 @@ jobs:
           VER: ${{ steps.ver.outputs.name }}
         working-directory: ${{ github.workspace }}
         run: |
-          apk="128bitlifemusic${VER}.apk"
+          apk="pixmixmusic${VER}.apk"
           gh release create "$VER" "$apk" \
             --target "$GITHUB_SHA" \
-            --title "128bitLife Music $VER" \
-            --notes "128bitLife Music $VER, built from ${GITHUB_SHA::7}. Download $apk and tap it to install or update." \
+            --title "PixMix Music $VER" \
+            --notes "PixMix Music $VER, built from ${GITHUB_SHA::7}. Download $apk and tap it to install or update." \
             --latest
-          cp "$apk" 128bitlife-music.apk
-          cp "$apk" 128bit-music.apk # old fixed link, kept working
+          cp "$apk" pixmix-music.apk
+          cp "$apk" 128bitlife-music.apk # older fixed links, kept working
+          cp "$apk" 128bit-music.apk
           gh release delete app-latest --cleanup-tag --yes || true
-          gh release create app-latest "$apk" 128bitlife-music.apk 128bit-music.apk \
+          gh release create app-latest "$apk" pixmix-music.apk 128bitlife-music.apk 128bit-music.apk \
             --target "$GITHUB_SHA" \
-            --title "128bitLife Music (latest: $VER)" \
-            --notes "Newest build: $VER. Download $apk (or 128bitlife-music.apk, same file) and tap it to install or update." \
+            --title "PixMix Music (latest: $VER)" \
+            --notes "Newest build: $VER. Download $apk (or pixmix-music.apk, same file) and tap it to install or update." \
             --latest=false
 
       - uses: actions/upload-artifact@v4

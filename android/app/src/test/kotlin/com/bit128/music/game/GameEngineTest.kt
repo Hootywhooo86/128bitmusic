@@ -125,4 +125,40 @@ class GameEngineTest {
     assertTrue(s.quests.isEmpty())
     assertEquals(5 + 5 * GameRules.XP_NEW_ARTIST, s.totalXp)
   }
+
+  @Test
+  fun bossRotatesDailyAndIsDeterministic() {
+    val kinds = (0 until 7).map { bossKindFor(today.plusDays(it.toLong())) }.toSet()
+    assertEquals(BossKind.entries.size, kinds.size) // a full week shows every boss once
+    assertEquals(bossKindFor(today), bossKindFor(LocalDate.of(2026, 10, 5)))
+  }
+
+  @Test
+  fun defeatingTodaysBossPaysXpAndPastBossesCount() {
+    // Find a day whose boss is the 30-minute Silence Golem and fight it with 30 minutes.
+    val day = (0L until 7L).map { today.minusDays(it) }.first { bossKindFor(it) == BossKind.SILENCE_GOLEM }
+    val win = computeGameState(listOf(play(day, 12, 30)), day)
+    assertTrue(win.boss!!.defeated)
+    assertEquals(1, win.bossesDefeated)
+    val lose = computeGameState(listOf(play(day, 12, 29)), day)
+    assertFalse(lose.boss!!.defeated)
+    assertEquals(win.totalXp - lose.totalXp - 1, BOSS_REWARD_XP) // 1 extra minute + boss reward
+    // The same win, seen from a week later, still counts.
+    assertEquals(1, computeGameState(listOf(play(day, 12, 30)), day.plusDays(7)).bossesDefeated)
+  }
+
+  @Test
+  fun newbieGoblinCountsOnlyFirstEverPlays() {
+    val day = (0L until 7L).map { today.minusDays(it) }.first { bossKindFor(it) == BossKind.NEWBIE_GOBLIN }
+    val old = play(day.minusDays(3), 12, 3, "old")
+    val plays = listOf(old, play(day, 9, 3, "old"), play(day, 10, 3, "n1"), play(day, 11, 3, "n2"))
+    assertEquals(2, computeGameState(plays, day).boss!!.damage)
+  }
+
+  @Test
+  fun bossesOffWithQuests() {
+    val s = computeGameState(listOf(play(today, 12, 90)), today, questsEnabled = false)
+    assertEquals(null, s.boss)
+    assertEquals(0, s.bossesDefeated)
+  }
 }

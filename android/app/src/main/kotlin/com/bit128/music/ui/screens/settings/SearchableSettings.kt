@@ -2239,7 +2239,7 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
 
     // About Screen - Social & Support Links
     SearchableSetting("Ko-fi", "Buy me a Ko-fi", "About", "settings/about"),
-    SearchableSetting("Source code", "128bitLife Music on GitHub", "About", "settings/about"),
+    SearchableSetting("Source code", "PixMix Music on GitHub", "About", "settings/about"),
     SearchableSetting("Credits", "Based on Echo Music, GPL-3.0", "About", "settings/about"),
   )
 }

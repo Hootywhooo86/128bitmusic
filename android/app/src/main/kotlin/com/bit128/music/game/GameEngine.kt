@@ -71,6 +71,9 @@ data class GameState(
   val distinctArtists: Int,
   val className: String,
   val badges: List<Badge>,
+  /** Today's boss, or null when quests are turned off. */
+  val boss: Boss?,
+  val bossesDefeated: Int,
   val quests: List<Quest>,
   val topTracks: List<TopTrack>,
 ) {
@@ -200,6 +203,28 @@ fun computeGameState(
     }
   }
 
+  // Daily boss battles (part of quests). Every day's defeated boss pays out.
+  var todayBoss: Boss? = null
+  var bossesDefeated = 0
+  if (questsEnabled) {
+    val firstPlayDay = HashMap<String, LocalDate>()
+    for (p in sorted) firstPlayDay.putIfAbsent(p.songId, p.at.toLocalDate())
+    val byDay = sorted.groupBy { it.at.toLocalDate() }
+    for ((day, dayPlays) in byDay) {
+      if (day == today) continue
+      val boss = fightBoss(day, dayPlays, firstPlayDay)
+      if (boss.defeated) {
+        bossesDefeated++
+        xp += boss.rewardXp
+      }
+    }
+    todayBoss = fightBoss(today, byDay[today].orEmpty(), firstPlayDay)
+    if (todayBoss.defeated) {
+      bossesDefeated++
+      xp += todayBoss.rewardXp
+    }
+  }
+
   // Level from cumulative XP.
   var level = 1
   var remaining = xp
@@ -237,6 +262,7 @@ fun computeGameState(
       Badge("lv25", "LEVEL 25", "Reach level 25", level >= 25),
       Badge("lv50", "LEVEL 50", "Reach level 50", level >= 50),
       Badge("lv100", "LEVEL 100", "Reach level 100. Levels keep going after this.", level >= 100),
+      Badge("boss", "BOSS SLAYER", "Defeat 7 daily bosses", bossesDefeated >= 7),
     )
 
   // Class: what kind of listener you are, from your habits.
@@ -267,6 +293,8 @@ fun computeGameState(
     distinctArtists = seenArtists.size,
     className = className,
     badges = badges,
+    boss = todayBoss,
+    bossesDefeated = bossesDefeated,
     quests = currentQuests,
     topTracks = topTracks,
   )

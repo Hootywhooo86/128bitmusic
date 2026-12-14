@@ -48,7 +48,7 @@ private const val KofiUrl = "https://ko-fi.com/128bit"
 private const val BitUrl = "https://github.com/BitLifeApp/Echo-Music"
 
 /**
- * 128bitLife Music's About page. The app is a modified version of Echo Music (GPL-3.0); the credit
+ * PixMix Music's About page. The app is a modified version of Echo Music (GPL-3.0); the credit
  * and license links below are required and must stay.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,10 +90,10 @@ fun AboutScreen(
       Spacer(Modifier.height(8.dp))
       Image(
         painter = painterResource(R.drawable.ic_128bit_logo),
-        contentDescription = "128bitLife Music logo",
+        contentDescription = "PixMix Music logo",
         modifier = Modifier.size(160.dp).clip(PixelCornerShape(12.dp)).background(Color(0xFF0B0B16))
       )
-      Text("128bitLife Music", style = MaterialTheme.typography.headlineMedium)
+      Text("PixMix Music", style = MaterialTheme.typography.headlineMedium)
       Text(
         BuildConfig.VERSION_NAME,
         style = MaterialTheme.typography.labelLarge,
@@ -138,7 +138,7 @@ fun AboutScreen(
             Material3SettingsItem(
               icon = painterResource(R.drawable.favorite),
               title = { Text("Based on Echo Music") },
-              description = { Text("By iad1tya and contributors. 128bitLife Music is a modified version.") },
+              description = { Text("By iad1tya and contributors. PixMix Music is a modified version.") },
               onClick = { uriHandler.openUri(BitUrl) }
             ),
             Material3SettingsItem(
