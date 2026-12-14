@@ -134,9 +134,9 @@ private fun Hero(s: GameState) {
   Panel("PLAYER") {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
       Image(
-        painter = painterResource(R.drawable.ic_128bit_logo_foreground),
+        painter = painterResource(R.drawable.ic_128bit_logo),
         contentDescription = null,
-        modifier = Modifier.size(84.dp).clip(PixelCornerShape(8.dp)).background(Color.Black)
+        modifier = Modifier.size(84.dp).clip(PixelCornerShape(8.dp)).background(Color(0xFF0B0B16))
       )
       Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("LV ${s.level}", style = MaterialTheme.typography.headlineLarge)

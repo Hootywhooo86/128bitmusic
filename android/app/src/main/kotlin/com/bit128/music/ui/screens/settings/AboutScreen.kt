@@ -89,9 +89,9 @@ fun AboutScreen(
     ) {
       Spacer(Modifier.height(8.dp))
       Image(
-        painter = painterResource(R.drawable.ic_128bit_logo_foreground),
+        painter = painterResource(R.drawable.ic_128bit_logo),
         contentDescription = "128bitLife Music logo",
-        modifier = Modifier.size(160.dp).clip(PixelCornerShape(12.dp)).background(Color.Black)
+        modifier = Modifier.size(160.dp).clip(PixelCornerShape(12.dp)).background(Color(0xFF0B0B16))
       )
       Text("128bitLife Music", style = MaterialTheme.typography.headlineMedium)
       Text(

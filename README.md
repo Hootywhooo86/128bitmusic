@@ -1,6 +1,6 @@
 # 128bitLife Music
 
-<img src="assets/logo.png" alt="128bitLife Music logo: a pixel-art cassette player" width="240">
+<img src="assets/logo.png" alt="128bitLife Music logo: a pink pixel cassette tape" width="160">
 
 Your listening, gamified. Spotify + Apple Music stats, streaks, playlist
 quests, and discovery — with XP flowing into 128bitlife.
