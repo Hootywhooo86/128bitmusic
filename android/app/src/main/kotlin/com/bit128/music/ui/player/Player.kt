@@ -1604,7 +1604,7 @@ fun BottomSheetPlayer(
               color = TextBackgroundColor,
               modifier =
                 Modifier.basicMarquee(
-            iterations = Int.MAX_VALUE,
+            iterations = if (effectiveIsPlaying) Int.MAX_VALUE else 1,
             initialDelayMillis = 1500,
             repeatDelayMillis = 2000,
             velocity = 30.dp
@@ -1680,7 +1680,7 @@ fun BottomSheetPlayer(
                 modifier =
                   Modifier.fillMaxWidth()
                     .basicMarquee(
-            iterations = Int.MAX_VALUE,
+            iterations = if (effectiveIsPlaying) Int.MAX_VALUE else 1,
             initialDelayMillis = 1500,
             repeatDelayMillis = 2000,
             velocity = 30.dp
@@ -2561,26 +2561,6 @@ fun BottomSheetPlayer(
               }
 
               Spacer(modifier = Modifier.width(24.dp))
-
-              val cookieIndent by
-                animateFloatAsState(
-                  targetValue = if (effectiveIsPlaying) 0.08f else 0f,
-                  animationSpec = tween(durationMillis = 300, easing = LinearEasing),
-                  label = "cookieIndent",
-                )
-
-              val infiniteTransition = rememberInfiniteTransition(label = "rotation")
-              val rotation by
-                infiniteTransition.animateFloat(
-                  initialValue = 0f,
-                  targetValue = 360f,
-                  animationSpec =
-                    infiniteRepeatable(
-                      animation = tween(8000, easing = LinearEasing),
-                      repeatMode = RepeatMode.Restart
-                    ),
-                  label = "rotation"
-                )
 
               FilledIconButton(
                 onClick = {

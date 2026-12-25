@@ -1,6 +1,7 @@
 package com.bit128.music.updates.updater
 
 import android.content.Context
+import android.os.Build
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -13,8 +14,10 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.bit128.music.updates.UpdateNotificationHelper
+import com.bit128.music.updates.updater.downloadmanager.DownloadNotificationManager
 import com.bit128.music.updates.updater.downloadmanager.UpdateDownloadWorker
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.flow.first
 
 /**
  * PixMix auto-update: every few hours, check GitHub for a newer vNNN release. When one is found
@@ -43,25 +46,48 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : CoroutineW
       onError = { failed = true },
     )
     if (failed) return Result.retry()
-    val version = latest ?: return Result.success()
+    val version = latest
+    val url = apkUrl
+    if (version == null || url == null) {
+      // Up to date: whatever was downloaded is installed by now.
+      if (!isUpdateDownloading(ctx, null)) clearDownloadedApks(ctx)
+      return Result.success()
+    }
 
     val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    if (prefs.getString(KEY_HANDLED, null) == version) return Result.success()
-    prefs.edit().putString(KEY_HANDLED, version).apply()
-
-    val url = apkUrl
-    if (url != null && getAutoDownloadSetting(ctx)) {
+    val now = System.currentTimeMillis()
+    val lastReminder =
+      if (prefs.getString(KEY_REMINDED_VERSION, null) == version) prefs.getLong(KEY_REMINDED_AT, 0L) else 0L
+    val ready = downloadedUpdate(ctx, version)
+    when (
+      decideUpdateAction(
+        downloaded = ready != null,
+        downloading = isUpdateDownloading(ctx, version),
+        autoDownload = getAutoDownloadSetting(ctx),
+        notificationsOn = getUpdateNotificationsSetting(ctx),
+        msSinceReminder = now - lastReminder,
+      )
+    ) {
       // The download worker posts "ready to install" when it finishes.
-      enqueueUpdateDownload(ctx, url, version, size, unmeteredOnly = true)
-    } else if (getUpdateNotificationsSetting(ctx)) {
-      UpdateNotificationHelper.showUpdateNotification(ctx, version)
+      UpdateAction.DOWNLOAD -> enqueueUpdateDownload(ctx, url, version, size, unmeteredOnly = true)
+      UpdateAction.REMIND_INSTALL -> {
+        DownloadNotificationManager.initialize(ctx)
+        DownloadNotificationManager.showDownloadComplete(version, ready!!.absolutePath)
+        saveReminded(ctx, version)
+      }
+      UpdateAction.NOTIFY -> {
+        UpdateNotificationHelper.showUpdateNotification(ctx, version)
+        saveReminded(ctx, version)
+      }
+      UpdateAction.NONE -> {}
     }
     return Result.success()
   }
 
   companion object {
     private const val PREFS = "pixmix_auto_update"
-    private const val KEY_HANDLED = "last_handled_version"
+    private const val KEY_REMINDED_VERSION = "reminded_version"
+    private const val KEY_REMINDED_AT = "reminded_at"
     private const val KEY_AUTO_DOWNLOAD = "auto_download"
     private const val WORK_NAME = "pixmix_update_check"
 
@@ -76,6 +102,14 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : CoroutineW
         .enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
     }
 
+    /** Remembers when the user last saw a notification about [version]. */
+    fun saveReminded(context: Context, version: String) {
+      context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+        .putString(KEY_REMINDED_VERSION, version)
+        .putLong(KEY_REMINDED_AT, System.currentTimeMillis())
+        .apply()
+    }
+
     fun getAutoDownloadSetting(context: Context): Boolean =
       context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_AUTO_DOWNLOAD, true)
 
@@ -85,6 +119,16 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : CoroutineW
     }
   }
 }
+
+private const val DOWNLOAD_WORK = "update_download"
+
+private fun versionTag(version: String) = "update_version:$version"
+
+/** True while [version] (or any version, when null) is downloading or waiting for Wi-Fi. */
+private suspend fun isUpdateDownloading(context: Context, version: String?): Boolean =
+  WorkManager.getInstance(context).getWorkInfosForUniqueWorkFlow(DOWNLOAD_WORK).first().any {
+    !it.state.isFinished && (version == null || versionTag(version) in it.tags)
+  }
 
 /** Downloads [apkUrl] in the background; the worker shows progress and a tap-to-install notification. */
 fun enqueueUpdateDownload(
@@ -103,11 +147,16 @@ fun enqueueUpdateDownload(
           .build()
       )
       .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 10, TimeUnit.SECONDS)
-      .addTag("update_download")
+      .addTag(DOWNLOAD_WORK)
+      .addTag(versionTag(version))
       .build()
-  WorkManager.getInstance(context).enqueueUniqueWork("update_download", ExistingWorkPolicy.REPLACE, request)
+  WorkManager.getInstance(context).enqueueUniqueWork(DOWNLOAD_WORK, ExistingWorkPolicy.REPLACE, request)
 }
 
-/** Download URL for a release tag when GitHub didn't list an asset. */
+/** Download URL for a release tag when GitHub didn't list an asset. Runs on any phone. */
 fun releaseApkUrl(version: String) =
   "https://github.com/Hootywhooo86/128bitmusic/releases/download/$version/pixmixmusic$version.apk"
+
+/** True on 64-bit ARM phones (nearly all of them), which can use the small APK. */
+val isArm64Phone: Boolean
+  get() = Build.SUPPORTED_ABIS.firstOrNull() == "arm64-v8a"

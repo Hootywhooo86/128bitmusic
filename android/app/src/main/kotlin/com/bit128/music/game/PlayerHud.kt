@@ -1,11 +1,5 @@
 package com.bit128.music.game
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +23,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.bit128.music.ui.player.rememberPixelTicker
 import kotlin.math.PI
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -77,17 +72,14 @@ fun PlayerHud(
   }
 }
 
+/** Frames in one equalizer loop, at 10 a second. */
+private const val EQ_STEPS = 14
+
 @Composable
 private fun PixelEqualizer(isPlaying: Boolean, color: Color, bars: Int = 10, steps: Int = 5) {
-  val t by
-    rememberInfiniteTransition(label = "eq")
-      .animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(1400, easing = LinearEasing), RepeatMode.Restart),
-        label = "eqPhase"
-      )
+  val step = rememberPixelTicker(running = isPlaying, steps = EQ_STEPS, stepMs = 100)
   Canvas(Modifier.fillMaxWidth().height(18.dp)) {
+    val t = step.intValue / EQ_STEPS.toFloat()
     val gap = 2.dp.toPx()
     val w = (size.width - gap * (bars - 1)) / bars
     val cell = (size.height - gap * (steps - 1)) / steps

@@ -31,8 +31,11 @@ import com.bit128.music.db.entities.BeatInfoEntity
 import com.bit128.music.db.entities.Event
 import com.bit128.music.db.entities.EventWithSong
 import com.bit128.music.db.entities.FormatEntity
+import com.bit128.music.db.entities.HistoryMark
 import com.bit128.music.db.entities.LyricsEntity
 import com.bit128.music.db.entities.PlayCountEntity
+import com.bit128.music.db.entities.PlayRow
+import com.bit128.music.db.entities.PlayedSongArtist
 import com.bit128.music.db.entities.Playlist
 import com.bit128.music.db.entities.PlaylistEntity
 import com.bit128.music.db.entities.PlaylistSong
@@ -1238,6 +1241,23 @@ interface DatabaseDao {
     query: String,
     previewSize: Int = Int.MAX_VALUE,
   ): Flow<List<Playlist>>
+
+  @Transaction
+  @Query("SELECT * FROM event ORDER BY rowId DESC LIMIT 1")
+  suspend fun lastEvent(): EventWithSong?
+
+  @Query("SELECT COALESCE(MAX(id), 0) AS lastId, COUNT(*) AS total FROM event")
+  fun historyMark(): Flow<HistoryMark>
+
+  @Query(
+    "SELECT event.id, event.timestamp, event.playTime, event.songId, song.title FROM event JOIN song ON song.id = event.songId WHERE event.id > :afterId ORDER BY event.id"
+  )
+  suspend fun playRowsAfter(afterId: Long): List<PlayRow>
+
+  @Query(
+    "SELECT song_artist_map.songId, artist.id AS artistId, artist.name, artist.thumbnailUrl FROM song_artist_map JOIN artist ON artist.id = song_artist_map.artistId WHERE song_artist_map.songId IN (SELECT songId FROM event) ORDER BY song_artist_map.songId, song_artist_map.position"
+  )
+  suspend fun playedSongArtists(): List<PlayedSongArtist>
 
   @Transaction
   @Query("SELECT * FROM event ORDER BY rowId DESC")

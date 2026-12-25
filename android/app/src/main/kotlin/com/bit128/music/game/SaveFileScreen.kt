@@ -398,7 +398,7 @@ private const val HEAT_WEEKS = 18
 
 @Composable
 private fun HeatmapPanel(s: GameState) {
-  val today = remember { LocalDate.now() }
+  val today = s.today
   val start = remember(today) {
     today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).minusWeeks((HEAT_WEEKS - 1).toLong())
   }

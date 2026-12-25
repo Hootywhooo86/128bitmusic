@@ -19,6 +19,8 @@ object DownloadNotificationManager {
   const val CHANNEL_ID = "download_progress_channel"
   private const val CHANNEL_NAME = "Download Progress"
   const val NOTIFICATION_ID = 5678
+  /** "Ready to install" / "failed". Separate, because progress is removed when the worker ends. */
+  private const val RESULT_NOTIFICATION_ID = 5679
 
   fun initialize(context: Context) {
     appContext = context
@@ -84,11 +86,13 @@ object DownloadNotificationManager {
         .setAutoCancel(true)
         .build()
 
-    notificationManager.notify(NOTIFICATION_ID, notification)
+    notificationManager.cancel(NOTIFICATION_ID)
+    notificationManager.notify(RESULT_NOTIFICATION_ID, notification)
   }
 
   fun cancelNotification() {
     notificationManager.cancel(NOTIFICATION_ID)
+    notificationManager.cancel(RESULT_NOTIFICATION_ID)
   }
 
   @RequiresApi(Build.VERSION_CODES.BAKLAVA)
@@ -224,7 +228,8 @@ object DownloadNotificationManager {
     setRequestPromotedOngoingSafely(builder, false)
     setShortCriticalTextSafely(builder, appContext.getString(R.string.done))
 
-    notificationManager.notify(NOTIFICATION_ID, builder.build())
+    notificationManager.cancel(NOTIFICATION_ID)
+    notificationManager.notify(RESULT_NOTIFICATION_ID, builder.build())
   }
 
   private fun setShortCriticalTextSafely(builder: Notification.Builder, text: String) {
@@ -320,6 +325,7 @@ object DownloadNotificationManager {
         .setCategory(NotificationCompat.CATEGORY_STATUS)
         .build()
 
-    notificationManager.notify(NOTIFICATION_ID, notification)
+    notificationManager.cancel(NOTIFICATION_ID)
+    notificationManager.notify(RESULT_NOTIFICATION_ID, notification)
   }
 }

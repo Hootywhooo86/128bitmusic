@@ -1,11 +1,5 @@
 package com.bit128.music.ui.player
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -37,7 +31,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import coil3.compose.AsyncImage
 import com.bit128.music.LocalPlayerConnection
 import com.bit128.music.ui.theme.PixelCornerShape
-import kotlin.math.floor
 
 /** Settings → PixMix → Cassette deck player. */
 val CassetteDeckKey = booleanPreferencesKey("cassette_deck_player")
@@ -64,21 +57,13 @@ fun CassetteDeck(
   spin: Boolean,
   modifier: Modifier = Modifier,
 ) {
-  val angle by
-    rememberInfiniteTransition(label = "reels")
-      .animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(1600, easing = LinearEasing), RepeatMode.Restart),
-        label = "reelAngle"
-      )
   // 8 positions per turn: stepped like a sprite animation, not smooth.
-  val reelAngle = if (spin) floor(angle / 45f) * 45f else 0f
+  val reelStep = rememberPixelTicker(running = spin, steps = 8, stepMs = 200)
 
   BoxWithConstraints(modifier.fillMaxSize()) {
     val side = minOf(maxWidth, maxHeight)
     val u = side / 32
-    Canvas(Modifier.size(side)) { drawTape(this.size.minDimension / 32f, reelAngle) }
+    Canvas(Modifier.size(side)) { drawTape(this.size.minDimension / 32f, reelStep.intValue * 45f) }
 
     // Label: cover art on the left, title and artist on the right.
     AsyncImage(
@@ -100,7 +85,7 @@ fun CassetteDeck(
         style = MaterialTheme.typography.headlineSmall,
         maxLines = 1,
         overflow = TextOverflow.Clip,
-        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE, repeatDelayMillis = 1500)
+        modifier = Modifier.basicMarquee(iterations = if (spin) Int.MAX_VALUE else 1, repeatDelayMillis = 1500)
       )
       Text(
         artist,

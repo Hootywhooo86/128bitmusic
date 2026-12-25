@@ -618,6 +618,10 @@ private fun NewMiniPlayerSongInfo(
 ) {
   val error by
     LocalPlayerConnection.current?.error?.collectAsState() ?: remember { mutableStateOf(null) }
+  val isPlaying by
+    LocalPlayerConnection.current?.isPlaying?.collectAsState() ?: remember { mutableStateOf(false) }
+  // Long names keep scrolling while playing, and settle after one pass when paused.
+  val titleLoops = if (isPlaying) Int.MAX_VALUE else 1
 
   Column(modifier = modifier, verticalArrangement = Arrangement.Center) {
     mediaMetadata?.let { metadata ->
@@ -633,7 +637,7 @@ private fun NewMiniPlayerSongInfo(
         overflow = TextOverflow.Ellipsis,
         modifier =
           Modifier.basicMarquee(
-            iterations = Int.MAX_VALUE,
+            iterations = titleLoops,
             initialDelayMillis = 1500,
             repeatDelayMillis = 2000,
             velocity = 30.dp
@@ -654,7 +658,7 @@ private fun NewMiniPlayerSongInfo(
             overflow = TextOverflow.Ellipsis,
             modifier =
               Modifier.basicMarquee(
-            iterations = Int.MAX_VALUE,
+            iterations = titleLoops,
             initialDelayMillis = 1500,
             repeatDelayMillis = 2000,
             velocity = 30.dp
@@ -1315,23 +1319,17 @@ private fun MiniPlayerControls(
         label = "cookieIndent",
       )
 
-    val infiniteTransition =
-      androidx.compose.animation.core.rememberInfiniteTransition(label = "rotation")
-    val rotation by
-      infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec =
-          androidx.compose.animation.core.infiniteRepeatable(
-            animation =
-              androidx.compose.animation.core.tween(
-                8000,
-                easing = androidx.compose.animation.core.LinearEasing
-              ),
-            repeatMode = androidx.compose.animation.core.RepeatMode.Restart
-          ),
-        label = "rotation"
-      )
+    // Turns only while playing, and holds its angle when paused.
+    val rotationAnim = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(effectiveIsPlaying) {
+      while (effectiveIsPlaying) {
+        rotationAnim.animateTo(
+          rotationAnim.value + 360f,
+          tween(8000, easing = LinearEasing)
+        )
+        rotationAnim.snapTo(rotationAnim.value % 360f)
+      }
+    }
 
     Box(
       contentAlignment = Alignment.Center,
@@ -1355,7 +1353,7 @@ private fun MiniPlayerControls(
         modifier =
           Modifier.matchParentSize()
             .graphicsLayer {
-              rotationZ = rotation
+              rotationZ = rotationAnim.value
               clip = true
               shape = if (wavyPlayPause) PolygonCookieShape(sides = 9, indent = cookieIndent) else PixelCircleShape
             }

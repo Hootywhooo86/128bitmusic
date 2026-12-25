@@ -60,8 +60,6 @@ import com.bit128.music.ui.component.NewActionGrid
 import java.time.LocalDateTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
 
 @SuppressLint("MutableCollectionMutableState")
 @Composable
@@ -513,10 +511,9 @@ fun SelectionMediaMetadataMenu(
   AddToPlaylistDialog(
     isVisible = showChoosePlaylistDialog,
     onGetSong = {
-      songSelection.map {
-        runBlocking { withContext(Dispatchers.IO) { database.insert(it) } }
-        it.id
-      }
+      // One transaction for the whole selection, so the library refreshes once, not per song.
+      database.withTransaction { songSelection.forEach { insert(it) } }
+      songSelection.map { it.id }
     },
     onDismiss = { showChoosePlaylistDialog = false }
   )

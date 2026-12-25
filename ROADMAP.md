@@ -15,6 +15,7 @@ Ideas to make PixMix stand out. ✅ = built, ⭐ = recommended next.
 - ✅ Listening heatmap (Save File)
 - ✅ Focus Dungeon (focus timer with music, floors for XP)
 - ✅ Car mode (player menu or Settings)
+- ✅ Tune-up: update reminders, smaller download, weekly auto-backup, less battery when paused, faster history
 
 ## More standouts (added Dec 2026)
 - **Day and night scenes**: the home background is a pixel scene that follows the time of day.

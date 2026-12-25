@@ -34,6 +34,8 @@ fun UpdateAvailableDialog(
   version: String,
   changelog: List<ChangelogSection>,
   description: String?,
+  apkUrl: String? = null,
+  size: String = "",
   onDismiss: () -> Unit
 ) {
   val context = LocalContext.current
@@ -199,9 +201,9 @@ fun UpdateAvailableDialog(
               // PixMix: download the APK in the background; a notification offers to install it.
               com.bit128.music.updates.updater.enqueueUpdateDownload(
                 context,
-                com.bit128.music.updates.updater.releaseApkUrl(version),
+                apkUrl ?: com.bit128.music.updates.updater.releaseApkUrl(version),
                 version,
-                "",
+                size,
                 unmeteredOnly = false
               )
               android.widget.Toast.makeText(

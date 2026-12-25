@@ -3,18 +3,21 @@ package com.bit128.music.updates.updater.downloadmanager
 import android.content.Context
 import android.content.pm.ServiceInfo
 import android.os.Build
-import android.os.Environment
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.bit128.music.R
+import com.bit128.music.updates.updater.UpdateCheckWorker
+import com.bit128.music.updates.updater.clearDownloadedApks
+import com.bit128.music.updates.updater.downloadedUpdate
+import com.bit128.music.updates.updater.getDownloadedApksDir
+import com.bit128.music.updates.updater.updateApkFile
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
-import java.util.zip.ZipInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -26,6 +29,16 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
       val apkUrl = inputData.getString("apk_url") ?: return@withContext Result.failure()
       val version = inputData.getString("version") ?: "unknown"
       val fileSize = inputData.getString("file_size") ?: ""
+
+      // Background runs never open the Updates screen, so the notifications are set up here.
+      DownloadNotificationManager.initialize(context.applicationContext)
+
+      // Already downloaded (the user swiped the notification away): offer it again.
+      downloadedUpdate(context, version)?.let {
+        DownloadNotificationManager.showDownloadComplete(version, it.absolutePath)
+        UpdateCheckWorker.saveReminded(context, version)
+        return@withContext Result.success(workDataOf("file_path" to it.absolutePath))
+      }
 
       try {
         val startingNotification =
@@ -52,28 +65,26 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
         connection.connect()
 
         if (connection.responseCode != HttpURLConnection.HTTP_OK) {
+          if (connection.responseCode >= 500 && runAttemptCount < MAX_RETRIES) {
+            return@withContext Result.retry()
+          }
           DownloadNotificationManager.showDownloadFailed(
             version,
             context.getString(R.string.server_error, connection.responseCode)
           )
-          if (connection.responseCode >= 500) {
-            return@withContext Result.retry()
-          }
           return@withContext Result.failure()
         }
 
         val fileLength = connection.contentLength
         val inputStream = connection.inputStream
 
-        val downloadDir =
-          File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "echo_updates")
+        val downloadDir = getDownloadedApksDir(context)
         if (!downloadDir.exists()) {
           downloadDir.mkdirs()
         }
 
-        val isZip = apkUrl.contains("nightly.link") || apkUrl.endsWith(".zip")
-        val downloadFile =
-          if (isZip) File(downloadDir, "echo_temp.zip") else File(downloadDir, "echomusic.apk")
+        // Downloaded under a temporary name, so a half-finished file never looks ready.
+        val downloadFile = File(downloadDir, "update.part")
         val outputStream = FileOutputStream(downloadFile)
 
         val buffer = ByteArray(8192)
@@ -124,62 +135,27 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
         inputStream.close()
         connection.disconnect()
 
+        clearDownloadedApks(context) // older versions
+        val target = updateApkFile(context, version)
+        if (!downloadFile.renameTo(target)) throw IOException("Could not save the update")
         val finalFile =
-          if (isZip) {
-            val targetApkFile = File(downloadDir, "echomusic.apk")
-            var extracted = false
-            try {
-              ZipInputStream(downloadFile.inputStream()).use { zis ->
-                var entry = zis.nextEntry
-                while (entry != null) {
-                  if (!entry.isDirectory && entry.name.endsWith(".apk")) {
-                    FileOutputStream(targetApkFile).use { fos -> zis.copyTo(fos) }
-                    extracted = true
-                    break
-                  }
-                  entry = zis.nextEntry
-                }
-              }
-            } catch (e: Exception) {
-              if (downloadFile.exists()) downloadFile.delete()
-              DownloadNotificationManager.showDownloadFailed(
-                version,
-                e.message ?: "Failed to extract zip file"
-              )
-              return@withContext Result.failure()
-            } finally {
-              if (downloadFile.exists()) {
-                downloadFile.delete()
-              }
-            }
-            if (!extracted) {
-              DownloadNotificationManager.showDownloadFailed(version, "Could not find APK in zip")
-              return@withContext Result.failure()
-            }
-            targetApkFile
-          } else {
-            downloadFile
-          }
-
-        if (version.startsWith("nightly-r")) {
-          val runNumberString = version.removePrefix("nightly-r")
-          val runNumber = runNumberString.toIntOrNull()
-          if (runNumber != null) {
-            val sharedPreferences =
-              context.getSharedPreferences("update_settings", Context.MODE_PRIVATE)
-            sharedPreferences.edit().putInt("last_installed_nightly_run", runNumber).apply()
-          }
-        }
+          downloadedUpdate(context, version) ?: throw IOException("The downloaded file is damaged")
 
         DownloadNotificationManager.showDownloadComplete(version, finalFile.absolutePath)
+        UpdateCheckWorker.saveReminded(context, version)
 
         Result.success(workDataOf("file_path" to finalFile.absolutePath))
       } catch (e: IOException) {
+        // Network trouble: try again quietly a few times, and only then say it failed. The next
+        // background check starts over.
+        if (runAttemptCount < MAX_RETRIES) return@withContext Result.retry()
         DownloadNotificationManager.showDownloadFailed(
           version,
           e.message ?: context.getString(R.string.download_failed)
         )
-        return@withContext Result.retry()
+        Result.failure()
+      } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
       } catch (e: Exception) {
         DownloadNotificationManager.showDownloadFailed(
           version,
@@ -188,4 +164,8 @@ class UpdateDownloadWorker(private val context: Context, workerParams: WorkerPar
         Result.failure()
       }
     }
+
+  private companion object {
+    const val MAX_RETRIES = 4
+  }
 }

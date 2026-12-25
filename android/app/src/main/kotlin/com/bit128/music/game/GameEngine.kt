@@ -83,6 +83,8 @@ data class GameState(
   /** Every artist ever played, as collectible cards. */
   val dex: List<DexCard> = emptyList(),
   val focus: FocusStats = FocusStats(),
+  /** The day this was computed for. */
+  val today: LocalDate = LocalDate.now(),
 ) {
   val levelProgress: Float
     get() = if (xpToNext <= 0) 0f else xpIntoLevel.toFloat() / xpToNext
@@ -315,5 +317,6 @@ fun computeGameState(
     dayMinutes = dayMinutes,
     dex = dex,
     focus = focus,
+    today = today,
   )
 }

@@ -323,7 +323,7 @@ constructor(
         val forgotten =
           database.forgottenFavorites().first().filterVideoSongs(hideVideoSongs).take(8)
 
-        val recentSong = database.events().first().firstOrNull()?.song
+        val recentSong = database.lastEvent()?.song
         val ytSimilarSongs = mutableListOf<Song>()
 
         if (recentSong != null) {
@@ -357,7 +357,7 @@ constructor(
             }
       }
       QuickPicks.LAST_LISTEN -> {
-        val song = database.events().first().firstOrNull()?.song
+        val song = database.lastEvent()?.song
         if (song != null && database.hasRelatedSongs(song.id)) {
           quickPicks.value =
             database

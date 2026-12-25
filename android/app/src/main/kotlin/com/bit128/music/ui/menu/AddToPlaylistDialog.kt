@@ -209,7 +209,9 @@ fun AddToPlaylistDialog(
                 if (songIds == null) {
                   songIds = onGetSong(playlist)
                 }
-                duplicates = database.playlistDuplicates(playlist.id, songIds!!)
+                // In chunks: older Android versions allow at most 999 values in one query.
+                duplicates =
+                  songIds!!.chunked(900).flatMap { database.playlistDuplicates(playlist.id, it) }
                 if (duplicates.isNotEmpty()) {
                   showDuplicateDialog = true
                 } else {

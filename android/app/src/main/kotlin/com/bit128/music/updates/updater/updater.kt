@@ -146,9 +146,9 @@ fun UpdateScreen(navController: NavHostController) {
 
   LaunchedEffect(Unit) {
     WorkManager.getInstance(context)
-      .getWorkInfosForUniqueWorkLiveData("update_download")
-      .observeForever { workInfos ->
-        val workInfo = workInfos?.firstOrNull() ?: return@observeForever
+      .getWorkInfosForUniqueWorkFlow("update_download")
+      .collect { workInfos ->
+        val workInfo = workInfos.firstOrNull() ?: return@collect
 
         when (workInfo.state) {
           WorkInfo.State.RUNNING -> {
@@ -343,34 +343,15 @@ fun UpdateScreen(navController: NavHostController) {
                     } else {
                       val urlToDownload =
                         currentStatus.apkUrl
-                          ?: "https://github.com/Hootywhooo86/128bitmusic/releases/download/${currentStatus.version}/pixmixmusic${currentStatus.version}.apk"
+                          ?: releaseApkUrl(currentStatus.version)
 
-                      val constraints =
-                        Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-
-                      val downloadRequest =
-                        OneTimeWorkRequestBuilder<UpdateDownloadWorker>()
-                          .setInputData(
-                            workDataOf(
-                              "apk_url" to urlToDownload,
-                              "version" to currentStatus.version,
-                              "file_size" to currentStatus.size
-                            )
-                          )
-                          .setConstraints(constraints)
-                          .setBackoffCriteria(
-                            BackoffPolicy.EXPONENTIAL,
-                            10,
-                            java.util.concurrent.TimeUnit.SECONDS
-                          )
-                          .addTag("update_download")
-                          .build()
-                      WorkManager.getInstance(context)
-                        .enqueueUniqueWork(
-                          "update_download",
-                          ExistingWorkPolicy.REPLACE,
-                          downloadRequest
-                        )
+                      enqueueUpdateDownload(
+                        context,
+                        urlToDownload,
+                        currentStatus.version,
+                        currentStatus.size,
+                        unmeteredOnly = false
+                      )
                       isDownloading = true
                     }
                   },
@@ -737,18 +718,12 @@ suspend fun checkForUpdate(
 
         var apkSizeInMB = ""
         var apkDownloadUrl = ""
-        for (j in 0 until assets.length()) {
-          val asset = assets.getJSONObject(j)
-          val assetName = asset.getString("name")
-          if (
-            assetName.endsWith(".apk", ignoreCase = true) &&
-              !assetName.lowercase().contains("debug")
-          ) {
-            val apkSizeInBytes = asset.getLong("size")
-            apkSizeInMB = String.format("%.1f", apkSizeInBytes / (1024.0 * 1024.0))
-            apkDownloadUrl = asset.getString("browser_download_url")
-            break
-          }
+        val pick =
+          pickApkAsset((0 until assets.length()).map { assets.getJSONObject(it).getString("name") }, isArm64Phone)
+        if (pick >= 0) {
+          val asset = assets.getJSONObject(pick)
+          apkSizeInMB = String.format("%.1f", asset.getLong("size") / (1024.0 * 1024.0))
+          apkDownloadUrl = asset.getString("browser_download_url")
         }
 
         if (apkDownloadUrl.isNotEmpty()) {

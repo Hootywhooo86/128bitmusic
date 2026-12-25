@@ -564,18 +564,18 @@ private fun ThumbnailItem(
   val isPlaying by playerConnection.isPlaying.collectAsState()
   val isCurrentItem = item.mediaId == currentMediaId
 
-  val infiniteTransition = rememberInfiniteTransition(label = "ThumbnailRotation")
-  val rotation by
-    infiniteTransition.animateFloat(
-      initialValue = 0f,
-      targetValue = if (isPlaying && rotatingThumbnail && isCurrentItem) 360f else 0f,
-      animationSpec =
-        infiniteRepeatable(
-          animation = tween(20000, easing = LinearEasing),
-          repeatMode = androidx.compose.animation.core.RepeatMode.Restart
-        ),
-      label = "Rotation"
-    )
+  val spinning = isPlaying && rotatingThumbnail && isCurrentItem
+  // Turns only while playing, and holds its angle when paused.
+  val rotationAnim = remember { androidx.compose.animation.core.Animatable(0f) }
+  LaunchedEffect(spinning) {
+    while (spinning) {
+      rotationAnim.animateTo(
+        rotationAnim.value + 360f,
+        tween(20000, easing = LinearEasing)
+      )
+      rotationAnim.snapTo(rotationAnim.value % 360f)
+    }
+  }
 
   val canvasThumbnailAnimation by
     rememberPreference(CanvasThumbnailAnimationKey, defaultValue = false)
@@ -649,7 +649,7 @@ private fun ThumbnailItem(
     Box(
       modifier =
         Modifier.size(dimensions.thumbnailSize)
-          .graphicsLayer { rotationZ = rotation }
+          .graphicsLayer { rotationZ = rotationAnim.value }
           .clip(
             if (rotatingThumbnail) {
               MaterialShapes.Clover8Leaf.toShape()
@@ -667,7 +667,7 @@ private fun ThumbnailItem(
                 PixelCornerShape(dimensions.cornerRadius)
               )
           )
-          .graphicsLayer { rotationZ = -rotation }
+          .graphicsLayer { rotationZ = -rotationAnim.value }
     ) {
       if (hidePlayerThumbnail) {
         HiddenThumbnailPlaceholder(textBackgroundColor = textBackgroundColor)

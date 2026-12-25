@@ -37,6 +37,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bit128.music.LocalPlayerAwareWindowInsets
 import com.bit128.music.R
+import com.bit128.music.backup.AutoBackup
 import com.bit128.music.db.entities.Song
 import com.bit128.music.ui.component.IconButton
 import com.bit128.music.ui.component.Material3SettingsGroup
@@ -100,6 +101,21 @@ fun BackupAndRestore(
         coroutineScope.launch { viewModel.restore(context, uri) }
       }
     }
+  var autoBackup by remember { mutableStateOf(AutoBackup.status(context)) }
+  val autoBackupFolderLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+      if (uri != null) {
+        AutoBackup.enable(context, uri)
+        autoBackup = AutoBackup.status(context)
+      }
+    }
+  // Pick up the result of a backup that finishes while this screen is open.
+  LaunchedEffect(autoBackup.enabled) {
+    while (autoBackup.enabled) {
+      delay(2000)
+      autoBackup = AutoBackup.status(context)
+    }
+  }
   val importPlaylistFromCsv =
     rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
       if (uri == null) return@rememberLauncherForActivityResult
@@ -164,6 +180,35 @@ fun BackupAndRestore(
                                         }.backup"
                     )
                   }
+                ),
+                Material3SettingsItem(
+                  title = { Text("Weekly auto-backup") },
+                  description = {
+                    Text(
+                      when {
+                        !autoBackup.enabled ->
+                          "Save playlists, history and XP to a folder every week. Sign-ins aren't included"
+                        autoBackup.failed -> "Last backup didn't work. Tap to pick the folder again"
+                        autoBackup.lastOkAt > 0 ->
+                          "Last backup: ${android.text.format.DateUtils.formatDateTime(context, autoBackup.lastOkAt, android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_TIME)}. Tap to change folder"
+                        else -> "On. The first backup is on its way"
+                      }
+                    )
+                  },
+                  icon = painterResource(R.drawable.backup),
+                  trailingContent = {
+                    androidx.compose.material3.Switch(
+                      checked = autoBackup.enabled,
+                      onCheckedChange = { on ->
+                        if (on) autoBackupFolderLauncher.launch(null)
+                        else {
+                          AutoBackup.disable(context)
+                          autoBackup = AutoBackup.status(context)
+                        }
+                      }
+                    )
+                  },
+                  onClick = { autoBackupFolderLauncher.launch(null) }
                 ),
                 Material3SettingsItem(
                   title = { Text("Import") },

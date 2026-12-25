@@ -491,6 +491,8 @@ class MainActivity : ComponentActivity() {
     val context = LocalContext.current
     var showUpdateDialog by remember { androidx.compose.runtime.mutableStateOf(false) }
     var availableUpdateVersion by remember { androidx.compose.runtime.mutableStateOf("") }
+    var availableUpdateApkUrl by remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    var availableUpdateSize by remember { androidx.compose.runtime.mutableStateOf("") }
     var availableUpdateChangelog by remember {
       androidx.compose.runtime.mutableStateOf<
         List<com.bit128.music.updates.updater.ChangelogSection>
@@ -544,7 +546,7 @@ class MainActivity : ComponentActivity() {
         delay(2000L)
         checkForUpdate(
           context = context,
-          onSuccess = { latestVersion, isAvailable, changelog, _, _, description, _, _ ->
+          onSuccess = { latestVersion, isAvailable, changelog, size, _, description, _, apkUrl ->
             val currentVersion = BuildConfig.VERSION_NAME
             Log.d(
               "UpdateCheck",
@@ -554,6 +556,8 @@ class MainActivity : ComponentActivity() {
 
             if (isAvailable) {
               availableUpdateVersion = latestVersion
+              availableUpdateApkUrl = apkUrl
+              availableUpdateSize = size
               availableUpdateChangelog = changelog
               availableUpdateDescription = description
               showUpdateDialog = true
@@ -744,6 +748,8 @@ class MainActivity : ComponentActivity() {
           version = availableUpdateVersion,
           changelog = availableUpdateChangelog,
           description = availableUpdateDescription,
+          apkUrl = availableUpdateApkUrl,
+          size = availableUpdateSize,
           onDismiss = { showUpdateDialog = false }
         )
       } else {
